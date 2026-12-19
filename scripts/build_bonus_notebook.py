@@ -118,4 +118,4 @@ import importlib.util, sys
 sys.path.insert(0, "src")
 from cellpaint.bonus_classes import REFERENCES
 M("## Джерела (очікувані фенотипи)\n" + "\n".join(f"- {k}: {v}" for k, v in REFERENCES.items()))
-nbf.write(nb, "notebooks/04_bonus.ipynb")
+nbf.write(nb, "notebooks/03_bonus.ipynb")

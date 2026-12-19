@@ -34,4 +34,4 @@
 | Презентація й відтворюваність (10 %) | 7 | слайди, один запуск усіх ноутбуків |
 
 ## 5. Джерела
-Посилання на літературу з очікуваними фенотипами наведено в кінці `notebooks/04_bonus.ipynb`; довідкові дані: LINCS Cell Painting (Broad Institute), репозиторій `broadinstitute/lincs-cell-painting`, консенсусні профілі `2016_04_01_a549_48hr_batch1`.
+Посилання на літературу з очікуваними фенотипами наведено в кінці `notebooks/03_bonus.ipynb`; довідкові дані: LINCS Cell Painting (Broad Institute), репозиторій `broadinstitute/lincs-cell-painting`, консенсусні профілі `2016_04_01_a549_48hr_batch1`.
