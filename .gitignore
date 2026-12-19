@@ -180,7 +180,8 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 # --- Winter Omics Hackathon: data and outputs ---
-/data/
+/data/*
+!/data/raw/
 results/
 /models/
 *.parquet
