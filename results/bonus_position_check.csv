@@ -1,0 +1,7 @@
+feature,mean_rows_H_L,mean_col14_IJK,pct_diff,cv_dmso_pct,p_mwu
+Nuclei Area wv1,156.4048,157.1075,-0.4473,0.9392,0.6303
+Cells Area wv5,688.7735,680.0694,1.2799,1.2578,0.1333
+Nuclei Intensity wv1,4848.4935,4887.9026,-0.8063,2.1545,0.7758
+Nuclei Nuclei Count wv1,2502.625,2608.6667,-4.065,6.2334,0.3758
+Organelles 1 Org per Cell wv3,3.2289,3.0777,4.9131,4.3447,0.2788
+Organelles Org per Cell wv4,2.7213,2.8394,-4.1598,6.9044,0.497

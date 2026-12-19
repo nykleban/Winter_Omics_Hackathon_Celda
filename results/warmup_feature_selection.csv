@@ -1,0 +1,239 @@
+feature,status,reason,partner,abs_r,variance_all,cv_dmso_pct,object,measure,channel,structure,class,block
+Nuclei Nuclei Count wv1,dropped,c_correlated,Nuclei Global Bckg Intensity wv3,0.961282013446322,891515.233785822,12.267505894315429,Nuclei,Nuclei Count,wv1,DNA,count_density,Nuclei DNA
+Nuclei Area wv1,dropped,c_correlated,Nuclei Minor Axis wv1,0.9930974122344886,203.6870921880547,0.29319468443697383,Nuclei,Area,wv1,DNA,morphology,Nuclei DNA
+Nuclei Form Factor wv1,kept,,,,0.0005029042557556325,1.0025024986703923,Nuclei,Form Factor,wv1,DNA,morphology,Nuclei DNA
+Nuclei Elongation wv1,kept,,,,0.00016137610918415574,0.610159881687291,Nuclei,Elongation,wv1,DNA,morphology,Nuclei DNA
+Nuclei Compactness wv1,dropped,c_correlated,Nuclei Form Factor wv1,0.9684270249260559,0.0013392346976018009,1.426916216333465,Nuclei,Compactness,wv1,DNA,morphology,Nuclei DNA
+Nuclei Chord Ratio wv1,dropped,c_correlated,Nuclei Elongation wv1,0.9731610317860592,0.0005233429611946983,1.4028968292221629,Nuclei,Chord Ratio,wv1,DNA,morphology,Nuclei DNA
+Nuclei Gyration Radius wv1,dropped,c_correlated,Nuclei Perimeter wv1,0.9769628413726109,0.04337065156379872,0.8157513517651751,Nuclei,Gyration Radius,wv1,DNA,morphology,Nuclei DNA
+Nuclei Displacement wv1,kept,,,,0.0010704129155096062,0.9667067010643793,Nuclei,Displacement,wv1,DNA,morphology,Nuclei DNA
+Nuclei Diameter wv1,dropped,c_correlated,Nuclei Major Axis wv1,0.996623942716022,0.5363878288370741,1.0173966978625815,Nuclei,Diameter,wv1,DNA,morphology,Nuclei DNA
+Nuclei Perimeter wv1,kept,,,,4.767310697672376,1.1089639606060193,Nuclei,Perimeter,wv1,DNA,morphology,Nuclei DNA
+Nuclei Intensity wv1,dropped,c_correlated,Nuclei High Grey Level Run Emphasis wv1,0.9928024503599867,2552106.027151845,2.0383335086088628,Nuclei,Intensity,wv1,DNA,intensity,Nuclei DNA
+Nuclei Total Intensity wv1,kept,,,,54885151818.62884,2.513654676576784,Nuclei,Total Intensity,wv1,DNA,intensity,Nuclei DNA
+Nuclei Intensity CV wv1,kept,,,,0.0007070578762946102,1.2903280924108036,Nuclei,Intensity CV,wv1,DNA,intensity_distribution,Nuclei DNA
+Nuclei Light Flux wv1,kept,,,,1546369.0924457521,4.610671344368974,Nuclei,Light Flux,wv1,DNA,intensity,Nuclei DNA
+Nuclei Global Bckg Intensity wv1,kept,,,,67894.02752409913,16.167029913508458,Nuclei,Global Bckg Intensity,wv1,DNA,background,Nuclei DNA
+Nuclei Intensity-Bckg wv1,dropped,c_correlated,Nuclei Intensity SD wv1,0.9811699964167278,3347240.4960866855,2.7306449632034506,Nuclei,Intensity-Bckg,wv1,DNA,intensity,Nuclei DNA
+Nuclei Total Intensity-Bckg wv1,kept,,,,7107253342447.619,1.9877484800846543,Nuclei,Total Intensity-Bckg,wv1,DNA,intensity,Nuclei DNA
+Nuclei Intensity/Global Bckg wv1,dropped,c_correlated,Nuclei Intensity/Global Bckg wv5,0.9991133378106025,13.141221292059747,13.8247906150578,Nuclei,Intensity/Global Bckg,wv1,DNA,background,Nuclei DNA
+Nuclei Intensity SD wv1,kept,,,,655436.9103382971,1.2448045147601319,Nuclei,Intensity SD,wv1,DNA,intensity_distribution,Nuclei DNA
+Nuclei Max Intensity wv1,kept,,,,15062224.716063347,5.435059633258472,Nuclei,Max Intensity,wv1,DNA,intensity,Nuclei DNA
+Nuclei cg X wv1,dropped,c_correlated,Cells cg X wv3,0.9999897036452469,468.1797856205789,5.4136861705625865,Nuclei,cg X,wv1,DNA,position,Nuclei DNA
+Nuclei cg Y wv1,kept,,,,488.9706112549578,1.9368745536961787,Nuclei,cg Y,wv1,DNA,position,Nuclei DNA
+Nuclei Major Axis wv1,dropped,c_correlated,Nuclei Perimeter wv1,0.9940877602051837,0.12390235743808002,1.1761137418266008,Nuclei,Major Axis,wv1,DNA,morphology,Nuclei DNA
+Nuclei Minor Axis wv1,kept,,,,0.06427330744625748,0.3175264451913397,Nuclei,Minor Axis,wv1,DNA,morphology,Nuclei DNA
+Nuclei Major Axis Angle wv1,kept,,,,2.6806826666749544,5.251546475027903,Nuclei,Major Axis Angle,wv1,DNA,position,Nuclei DNA
+Nuclei Skewness wv1,kept,,,,0.005949512221252896,4.291666292816851,Nuclei,Skewness,wv1,DNA,intensity_distribution,Nuclei DNA
+Nuclei Kurtosis wv1,kept,,,,0.028735581560938632,8.291703445645094,Nuclei,Kurtosis,wv1,DNA,intensity_distribution,Nuclei DNA
+Nuclei Energy wv1,kept,,,,0.0018012324388670864,0.8843484813076605,Nuclei,Energy,wv1,DNA,texture,Nuclei DNA
+Nuclei Entropy wv1,dropped,b_dmso_cv_below_threshold,,,0.003137074249762521,0.031015490964122046,Nuclei,Entropy,wv1,DNA,texture,Nuclei DNA
+Nuclei Grey Level Non uniformity wv1,kept,,,,915.0441363533766,0.7836635243941946,Nuclei,Grey Level Non uniformity,wv1,DNA,texture,Nuclei DNA
+Nuclei High Grey Level Run Emphasis wv1,dropped,c_correlated,Nuclei Intensity SD wv1,0.9682474445170527,2750.1230793379855,3.195304001961124,Nuclei,High Grey Level Run Emphasis,wv1,DNA,texture,Nuclei DNA
+Nuclei Low Grey Level Run Emphasis wv1,kept,,,,2.872196494574734e-05,7.746223391476486,Nuclei,Low Grey Level Run Emphasis,wv1,DNA,texture,Nuclei DNA
+Nuclei Run Length Non uniformity wv1,kept,,,,5260.009178095805,0.8478251167729782,Nuclei,Run Length Non uniformity,wv1,DNA,texture,Nuclei DNA
+Nuclei Intensity wv2,dropped,c_correlated,Nuclei High Grey Level Run Emphasis wv2,0.9901733483283989,949609.8223802861,2.1358650410321167,Nuclei,Intensity,wv2,ER,intensity,Nuclei ER
+Nuclei Total Intensity wv2,dropped,c_correlated,Cells Total Intensity (Cell) wv5,0.9781764606513953,28617367312.170605,2.557449329614066,Nuclei,Total Intensity,wv2,ER,intensity,Nuclei ER
+Nuclei Intensity CV wv2,dropped,c_correlated,Nuclei Intensity CV wv5,0.9650174469206703,0.00045942168987200035,2.893558223363341,Nuclei,Intensity CV,wv2,ER,intensity_distribution,Nuclei ER
+Nuclei Light Flux wv2,kept,,,,76964.512053987,2.3451790815267843,Nuclei,Light Flux,wv2,ER,intensity,Nuclei ER
+Nuclei Global Bckg Intensity wv2,dropped,c_correlated,Nuclei Global Bckg Intensity wv5,0.9969122669980293,378750.33495616715,9.50012266353074,Nuclei,Global Bckg Intensity,wv2,ER,background,Nuclei ER
+Nuclei Intensity-Bckg wv2,dropped,c_correlated,Cells Intensity SD (Cyto) wv2,0.9878904328686339,1328605.4658434675,3.6098520676610937,Nuclei,Intensity-Bckg,wv2,ER,intensity,Nuclei ER
+Nuclei Total Intensity-Bckg wv2,dropped,c_correlated,Cells Intensity SD (Cyto) wv2,0.973755312140969,3852670188640.717,2.935121771000868,Nuclei,Total Intensity-Bckg,wv2,ER,intensity,Nuclei ER
+Nuclei Intensity/Global Bckg wv2,dropped,c_correlated,Nuclei Intensity/Global Bckg wv5,0.9983531731176307,16.975158263600225,13.53966274612381,Nuclei,Intensity/Global Bckg,wv2,ER,background,Nuclei ER
+Nuclei Intensity SD wv2,dropped,c_correlated,Nuclei High Grey Level Run Emphasis wv3,0.9797192761538498,86872.52289215359,4.106178320919615,Nuclei,Intensity SD,wv2,ER,intensity_distribution,Nuclei ER
+Nuclei Max Intensity wv2,dropped,b_dmso_cv_below_threshold,,,214191657.53054306,0.0,Nuclei,Max Intensity,wv2,ER,intensity,Nuclei ER
+Nuclei Skewness wv2,kept,,,,0.015023896731355806,7.223939198365946,Nuclei,Skewness,wv2,ER,intensity_distribution,Nuclei ER
+Nuclei Kurtosis wv2,kept,,,,0.07175976977834495,12.061377620950557,Nuclei,Kurtosis,wv2,ER,intensity_distribution,Nuclei ER
+Nuclei Energy wv2,dropped,c_correlated,Cells Energy wv2,0.9708685261098995,0.038883704673131944,1.5487726388581797,Nuclei,Energy,wv2,ER,texture,Nuclei ER
+Nuclei Entropy wv2,kept,,,,0.001992013508559697,0.18015018380893433,Nuclei,Entropy,wv2,ER,texture,Nuclei ER
+Nuclei Grey Level Non uniformity wv2,dropped,c_correlated,Nuclei Grey Level Non uniformity wv1,0.9902504946347249,800.3528016099333,1.0544017488412016,Nuclei,Grey Level Non uniformity,wv2,ER,texture,Nuclei ER
+Nuclei High Grey Level Run Emphasis wv2,dropped,c_correlated,Cells High Grey Level Run Emphasis wv2,0.9860180021363288,273.1834413301406,3.781329507507424,Nuclei,High Grey Level Run Emphasis,wv2,ER,texture,Nuclei ER
+Nuclei Low Grey Level Run Emphasis wv2,kept,,,,5.505353714886934e-05,4.747589206021391,Nuclei,Low Grey Level Run Emphasis,wv2,ER,texture,Nuclei ER
+Nuclei Run Length Non uniformity wv2,dropped,c_correlated,Nuclei Entropy wv2,0.9731257020532375,6048.622835370385,2.2049204229689185,Nuclei,Run Length Non uniformity,wv2,ER,texture,Nuclei ER
+Nuclei Intensity wv3,dropped,c_correlated,Nuclei High Grey Level Run Emphasis wv3,0.9924905317137521,1584543.5795628552,4.13012396433802,Nuclei,Intensity,wv3,RNA,intensity,Nuclei RNA
+Nuclei Total Intensity wv3,dropped,c_correlated,Nuclei Run Length Non uniformity wv3,0.9543663442769281,47977628368.56052,4.8536441212325006,Nuclei,Total Intensity,wv3,RNA,intensity,Nuclei RNA
+Nuclei Intensity CV wv3,kept,,,,0.00031590889711105737,1.2445068139701858,Nuclei,Intensity CV,wv3,RNA,intensity_distribution,Nuclei RNA
+Nuclei Light Flux wv3,kept,,,,44945.62847159415,1.669464059346199,Nuclei,Light Flux,wv3,RNA,intensity,Nuclei RNA
+Nuclei Global Bckg Intensity wv3,kept,,,,600865.8721479973,8.714859580657148,Nuclei,Global Bckg Intensity,wv3,RNA,background,Nuclei RNA
+Nuclei Intensity-Bckg wv3,dropped,c_correlated,Nuclei Intensity-Bckg wv5,0.9922301102723976,1891964.527828815,1.8357497786077142,Nuclei,Intensity-Bckg,wv3,RNA,intensity,Nuclei RNA
+Nuclei Total Intensity-Bckg wv3,dropped,c_correlated,Nuclei Total Intensity-Bckg wv5,0.9908512063554156,5802687728606.825,1.9381473017928739,Nuclei,Total Intensity-Bckg,wv3,RNA,intensity,Nuclei RNA
+Nuclei Intensity/Global Bckg wv3,dropped,c_correlated,Nuclei Intensity/Global Bckg wv1,1.0,13.141221292059747,13.8247906150578,Nuclei,Intensity/Global Bckg,wv3,RNA,background,Nuclei RNA
+Nuclei Intensity SD wv3,dropped,c_correlated,Nuclei High Grey Level Run Emphasis wv3,0.9898320760728941,234021.2462093191,3.3266241925618,Nuclei,Intensity SD,wv3,RNA,intensity_distribution,Nuclei RNA
+Nuclei Max Intensity wv3,kept,,,,80789306.21229261,9.406799356964077,Nuclei,Max Intensity,wv3,RNA,intensity,Nuclei RNA
+Nuclei Skewness wv3,kept,,,,0.004837019675461275,4.056106950768792,Nuclei,Skewness,wv3,RNA,intensity_distribution,Nuclei RNA
+Nuclei Kurtosis wv3,kept,,,,0.10051016579118559,6.459654214127776,Nuclei,Kurtosis,wv3,RNA,intensity_distribution,Nuclei RNA
+Nuclei Energy wv3,dropped,c_correlated,Nuclei Entropy wv3,0.9622684108458774,0.0009784191461413708,1.7375042782947974,Nuclei,Energy,wv3,RNA,texture,Nuclei RNA
+Nuclei Entropy wv3,kept,,,,0.0013160380413371998,0.21262704728167292,Nuclei,Entropy,wv3,RNA,texture,Nuclei RNA
+Nuclei Grey Level Non uniformity wv3,dropped,c_correlated,Nuclei Grey Level Non uniformity wv1,0.9841434860044589,405.7801164505682,0.48370039756796623,Nuclei,Grey Level Non uniformity,wv3,RNA,texture,Nuclei RNA
+Nuclei High Grey Level Run Emphasis wv3,dropped,c_correlated,Nuclei Intensity SD wv5,0.9794611729135327,673.0741104974793,6.608416482660467,Nuclei,High Grey Level Run Emphasis,wv3,RNA,texture,Nuclei RNA
+Nuclei Low Grey Level Run Emphasis wv3,kept,,,,0.00014927248109763007,7.6296184495423764,Nuclei,Low Grey Level Run Emphasis,wv3,RNA,texture,Nuclei RNA
+Nuclei Run Length Non uniformity wv3,kept,,,,15581.958734063837,2.27558464647802,Nuclei,Run Length Non uniformity,wv3,RNA,texture,Nuclei RNA
+Nuclei Intensity wv5,dropped,c_correlated,Nuclei High Grey Level Run Emphasis wv5,0.9910862553996632,2756697.0747096287,1.8444658832646916,Nuclei,Intensity,wv5,Mito,intensity,Nuclei Mito
+Nuclei Total Intensity wv5,dropped,c_correlated,Nuclei Total Intensity wv1,0.9723488008037265,82440430931.86943,2.4186363873962646,Nuclei,Total Intensity,wv5,Mito,intensity,Nuclei Mito
+Nuclei Intensity CV wv5,kept,,,,0.0004069304645216551,2.3252966242869664,Nuclei,Intensity CV,wv5,Mito,intensity_distribution,Nuclei Mito
+Nuclei Light Flux wv5,dropped,c_correlated,Nuclei Light Flux wv2,0.9717645737115068,98005.33342886351,2.5365411940407347,Nuclei,Light Flux,wv5,Mito,intensity,Nuclei Mito
+Nuclei Global Bckg Intensity wv5,dropped,c_correlated,Nuclei Global Bckg Intensity wv3,0.9910745140336956,925362.5022988779,9.815195456196992,Nuclei,Global Bckg Intensity,wv5,Mito,background,Nuclei Mito
+Nuclei Intensity-Bckg wv5,dropped,c_correlated,Nuclei Intensity-Bckg wv1,0.9871612199384804,3765662.652181875,4.382511762005166,Nuclei,Intensity-Bckg,wv5,Mito,intensity,Nuclei Mito
+Nuclei Total Intensity-Bckg wv5,dropped,c_correlated,Nuclei Total Intensity-Bckg wv1,0.9862032318533739,11046439832311.137,3.373685039743419,Nuclei,Total Intensity-Bckg,wv5,Mito,intensity,Nuclei Mito
+Nuclei Intensity/Global Bckg wv5,kept,,,,25.735504986148673,13.785144320454743,Nuclei,Intensity/Global Bckg,wv5,Mito,background,Nuclei Mito
+Nuclei Intensity SD wv5,dropped,c_correlated,Nuclei High Grey Level Run Emphasis wv1,0.9705149509678072,227615.80319686473,3.114610462151715,Nuclei,Intensity SD,wv5,Mito,intensity_distribution,Nuclei Mito
+Nuclei Max Intensity wv5,kept,,,,122865324.50527903,14.334567934214345,Nuclei,Max Intensity,wv5,Mito,intensity,Nuclei Mito
+Nuclei Skewness wv5,kept,,,,0.01196451360097482,9.911358547435528,Nuclei,Skewness,wv5,Mito,intensity_distribution,Nuclei Mito
+Nuclei Kurtosis wv5,kept,,,,0.02161933537801497,46.43022373601544,Nuclei,Kurtosis,wv5,Mito,intensity_distribution,Nuclei Mito
+Nuclei Energy wv5,dropped,c_correlated,Cells Energy wv5,0.9628802751321031,0.02031269768090668,0.6954844531221003,Nuclei,Energy,wv5,Mito,texture,Nuclei Mito
+Nuclei Entropy wv5,kept,,,,0.001322570487887629,0.10173149531767238,Nuclei,Entropy,wv5,Mito,texture,Nuclei Mito
+Nuclei Grey Level Non uniformity wv5,dropped,c_correlated,Nuclei Grey Level Non uniformity wv2,0.9933026363104615,885.9287441085775,1.3234390349554517,Nuclei,Grey Level Non uniformity,wv5,Mito,texture,Nuclei Mito
+Nuclei High Grey Level Run Emphasis wv5,dropped,c_correlated,Cells High Grey Level Run Emphasis wv5,0.9786067003604851,1816.5375223999858,3.549331127475984,Nuclei,High Grey Level Run Emphasis,wv5,Mito,texture,Nuclei Mito
+Nuclei Low Grey Level Run Emphasis wv5,dropped,c_correlated,Nuclei Low Grey Level Run Emphasis wv2,0.9579886667481471,1.2422764119778715e-05,3.8229980406539568,Nuclei,Low Grey Level Run Emphasis,wv5,Mito,texture,Nuclei Mito
+Nuclei Run Length Non uniformity wv5,kept,,,,12292.8958650129,1.9316984613216408,Nuclei,Run Length Non uniformity,wv5,Mito,texture,Nuclei Mito
+Cells Cell Count wv3,dropped,c_correlated,Nuclei Nuclei Count wv1,0.9999999999999999,891515.233785822,12.267505894315429,Cells,Cell Count,wv3,RNA,count_density,Cells RNA
+Cells Area wv3,kept,,,,1344.8628795936866,2.3837034545566556,Cells,Area,wv3,RNA,morphology,Cells RNA
+Cells Form Factor wv3,kept,,,,0.0001082486151549597,0.8468237595614875,Cells,Form Factor,wv3,RNA,morphology,Cells RNA
+Cells Elongation wv3,kept,,,,3.922390659164504e-05,0.30396152973076074,Cells,Elongation,wv3,RNA,morphology,Cells RNA
+Cells Compactness wv3,kept,,,,0.0006220528463085285,0.5509466061848466,Cells,Compactness,wv3,RNA,morphology,Cells RNA
+Cells Chord Ratio wv3,kept,,,,0.00014457053375607157,0.9551857455596471,Cells,Chord Ratio,wv3,RNA,morphology,Cells RNA
+Cells Gyration Radius wv3,dropped,c_correlated,Cells Diameter wv3,0.9919162279006899,0.09957720743953744,0.8523866798402956,Cells,Gyration Radius,wv3,RNA,morphology,Cells RNA
+Cells Nuc/Cell Area wv3,kept,,,,0.00020856736328273202,2.0421681257223003,Cells,Nuc/Cell Area,wv3,RNA,morphology,Cells RNA
+Cells Diameter wv3,dropped,c_correlated,Cells Major Axis wv3,0.9906070118545282,1.3173780686330134,0.9159804844243583,Cells,Diameter,wv3,RNA,morphology,Cells RNA
+Cells Perimeter wv3,dropped,c_correlated,Cells Area wv3,0.9789392998709512,31.668783325291216,1.5432747219681147,Cells,Perimeter,wv3,RNA,morphology,Cells RNA
+Cells Intensity (Cell) wv3,dropped,c_correlated,Cells Intensity (Cyto) wv3,0.9639359853550368,808234.2014696611,4.586263102610278,Cells,Intensity (Cell),wv3,RNA,intensity,Cells RNA
+Cells Intensity (Cyto) wv3,kept,,,,609172.9160598367,4.856669173826222,Cells,Intensity (Cyto),wv3,RNA,intensity,Cells RNA
+Cells Total Intensity (Cell) wv3,dropped,c_correlated,Cells Total Intensity (Cyto) wv3,0.9734915491891815,252260729306.25906,4.730447620862471,Cells,Total Intensity (Cell),wv3,RNA,intensity,Cells RNA
+Cells Total Intensity (Cyto) wv3,kept,,,,91473271515.53305,4.8125801114108,Cells,Total Intensity (Cyto),wv3,RNA,intensity,Cells RNA
+Cells Intensity CV (Cell) wv3,dropped,c_correlated,Cells Intensity CV (Cyto) wv3,0.9899475284178183,0.0033489462194200557,2.7560272667280974,Cells,Intensity CV (Cell),wv3,RNA,intensity_distribution,Cells RNA
+Cells Intensity CV (Cyto) wv3,dropped,c_correlated,Cells Intensity Spreading wv3,0.9827560622886885,0.007178764047465045,3.541594527373383,Cells,Intensity CV (Cyto),wv3,RNA,intensity_distribution,Cells RNA
+Cells Intensity Spreading wv3,dropped,c_correlated,Cells Nuc/Cyto Intensity wv3,0.9734031878829122,0.000917733219652431,0.6499271444147652,Cells,Intensity Spreading,wv3,RNA,intensity_distribution,Cells RNA
+Cells Light Flux wv3,dropped,c_correlated,Nuclei Light Flux wv3,1.0,44945.62847159415,1.669464059346199,Cells,Light Flux,wv3,RNA,intensity,Cells RNA
+Cells Bckg Intensity wv3,kept,,,,25499.22497532593,3.358146431244783,Cells,Bckg Intensity,wv3,RNA,background,Cells RNA
+Cells Global Bckg Intensity wv3,dropped,c_correlated,Nuclei Global Bckg Intensity wv3,0.953756028021528,178224.42755806274,12.078313687825046,Cells,Global Bckg Intensity,wv3,RNA,background,Cells RNA
+Cells Nuc/Cyto Intensity wv3,dropped,c_correlated,Nuclei Intensity/Global Bckg wv5,0.9643561099134484,0.029866906213935895,1.2994777796381447,Cells,Nuc/Cyto Intensity,wv3,RNA,intensity,Cells RNA
+Cells Intensity-Bckg (Cell) wv3,dropped,c_correlated,Cells Intensity-Bckg(Cyto) wv3,0.9915063616945657,1054562.8022882564,3.2510446679410374,Cells,Intensity-Bckg (Cell),wv3,RNA,intensity,Cells RNA
+Cells Intensity-Bckg(Cyto) wv3,dropped,c_correlated,Cells Cyto/Bckg Intensity wv3,0.9756149288565833,788884.6783528473,4.064478033365381,Cells,Intensity-Bckg(Cyto),wv3,RNA,intensity,Cells RNA
+Cells Total Intensity-Bckg (Cell) wv3,dropped,c_correlated,Cells Total Intensity-Bckg (Cyto) wv3,0.987308582885629,354230751051.92365,2.7989395690245558,Cells,Total Intensity-Bckg (Cell),wv3,RNA,intensity,Cells RNA
+Cells Total Intensity-Bckg (Cyto) wv3,kept,,,,123475078591.38536,3.1117448853475302,Cells,Total Intensity-Bckg (Cyto),wv3,RNA,intensity,Cells RNA
+Cells Cell/Bckg Intensity wv3,dropped,c_correlated,Cells Cyto/Bckg Intensity wv3,0.9952576307102023,6.631724578777691,2.903920076313782,Cells,Cell/Bckg Intensity,wv3,RNA,intensity,Cells RNA
+Cells Cyto/Bckg Intensity wv3,dropped,c_correlated,Cells Cyto/Bckg Intensity wv2,0.9719688596837734,5.137592028923928,3.999101992645207,Cells,Cyto/Bckg Intensity,wv3,RNA,intensity,Cells RNA
+Cells Cyto Intensity/Global Bckg wv3,dropped,c_correlated,Cells Cyto Intensity/Global Bckg wv5,0.9980870119511469,22.819845180581698,18.068105833908657,Cells,Cyto Intensity/Global Bckg,wv3,RNA,background,Cells RNA
+Cells Intensity SD (Cell) wv3,dropped,c_correlated,Nuclei Intensity SD wv3,0.9970513669050355,463645.5556475581,2.6117503090543788,Cells,Intensity SD (Cell),wv3,RNA,intensity_distribution,Cells RNA
+Cells Intensity SD (Cyto) wv3,dropped,c_correlated,Cells Intensity SD (Cell) wv3,0.9991048916016638,489775.9845344922,2.0784934792706404,Cells,Intensity SD (Cyto),wv3,RNA,intensity_distribution,Cells RNA
+Cells Max Intensity wv3,kept,,,,69812985.75980392,10.24441631121761,Cells,Max Intensity,wv3,RNA,intensity,Cells RNA
+Cells cg X wv3,kept,,,,468.5240188869656,5.406940972173082,Cells,cg X,wv3,RNA,position,Cells RNA
+Cells cg Y wv3,dropped,c_correlated,Nuclei cg Y wv1,0.9999920979717424,488.5145360235574,1.9271044182230044,Cells,cg Y,wv3,RNA,position,Cells RNA
+Cells Major Axis wv3,kept,,,,0.25304626763561316,0.8700639508722885,Cells,Major Axis,wv3,RNA,morphology,Cells RNA
+Cells Minor Axis wv3,dropped,c_correlated,Cells Area wv3,0.9894489154392262,0.1590428448113729,0.8951167700143817,Cells,Minor Axis,wv3,RNA,morphology,Cells RNA
+Cells Major Axis Angle wv3,kept,,,,4.289624756932405,5.888563430226756,Cells,Major Axis Angle,wv3,RNA,position,Cells RNA
+Cells Skewness wv3,kept,,,,0.00425478560780743,5.70272349635867,Cells,Skewness,wv3,RNA,intensity_distribution,Cells RNA
+Cells Kurtosis wv3,kept,,,,0.049723430499049946,10.56695269422944,Cells,Kurtosis,wv3,RNA,intensity_distribution,Cells RNA
+Cells Energy wv3,kept,,,,0.0003756567965241729,0.7562030243557104,Cells,Energy,wv3,RNA,texture,Cells RNA
+Cells Entropy wv3,dropped,b_dmso_cv_below_threshold,,,0.002543396481493604,0.09744933000260295,Cells,Entropy,wv3,RNA,texture,Cells RNA
+Cells Grey Level Non uniformity wv3,dropped,c_correlated,Cells Grey Level Non uniformity wv2,0.9733710325751357,3252.1852985247524,2.07911019395847,Cells,Grey Level Non uniformity,wv3,RNA,texture,Cells RNA
+Cells High Grey Level Run Emphasis wv3,dropped,c_correlated,Nuclei High Grey Level Run Emphasis wv3,0.9842510464614304,567.8000586753625,7.132675343251374,Cells,High Grey Level Run Emphasis,wv3,RNA,texture,Cells RNA
+Cells Low Grey Level Run Emphasis wv3,kept,,,,5.208853062950096e-05,7.17225033366145,Cells,Low Grey Level Run Emphasis,wv3,RNA,texture,Cells RNA
+Cells Run Length Non uniformity wv3,dropped,c_correlated,Cells Total Intensity (Cyto) wv3,0.9511419787834984,127174.81735328105,2.5018782302309237,Cells,Run Length Non uniformity,wv3,RNA,texture,Cells RNA
+Cells Intensity (Cell) wv2,kept,,,,407260.5371289345,3.125542480363476,Cells,Intensity (Cell),wv2,ER,intensity,Cells ER
+Cells Intensity (Cyto) wv2,kept,,,,280884.39041815046,3.844942691753211,Cells,Intensity (Cyto),wv2,ER,intensity,Cells ER
+Cells Total Intensity (Cell) wv2,dropped,c_correlated,Cells Total Intensity (Cyto) wv2,0.9629762257990596,125982871265.94472,3.1717621545622277,Cells,Total Intensity (Cell),wv2,ER,intensity,Cells ER
+Cells Total Intensity (Cyto) wv2,kept,,,,40923477672.19356,3.6204959494123736,Cells,Total Intensity (Cyto),wv2,ER,intensity,Cells ER
+Cells Intensity CV (Cell) wv2,dropped,c_correlated,Cells Intensity CV (Cyto) wv2,0.9979270080081518,0.004491485456703566,3.568553622772107,Cells,Intensity CV (Cell),wv2,ER,intensity_distribution,Cells ER
+Cells Intensity CV (Cyto) wv2,dropped,c_correlated,Cells Intensity Spreading wv2,0.9885578219682007,0.007590347833619956,3.820904620827207,Cells,Intensity CV (Cyto),wv2,ER,intensity_distribution,Cells ER
+Cells Intensity Spreading wv2,dropped,c_correlated,Cells Nuc/Cyto Intensity wv5,0.962023210648725,0.0008513404413266019,0.9157814495607607,Cells,Intensity Spreading,wv2,ER,intensity_distribution,Cells ER
+Cells Light Flux wv2,dropped,c_correlated,Nuclei Light Flux wv2,1.0,76964.512053987,2.3451790815267843,Cells,Light Flux,wv2,ER,intensity,Cells ER
+Cells Bckg Intensity wv2,dropped,c_correlated,Cells Bckg Intensity wv5,0.9636574615292227,30486.085265169888,2.666289797013843,Cells,Bckg Intensity,wv2,ER,background,Cells ER
+Cells Global Bckg Intensity wv2,dropped,c_correlated,Cells Global Bckg Intensity wv5,0.9981327547847406,137346.86704792653,13.21170584264651,Cells,Global Bckg Intensity,wv2,ER,background,Cells ER
+Cells Nuc/Cyto Intensity wv2,dropped,c_correlated,Cells Nuc/Cyto Intensity wv5,0.9879493550923475,0.04554903241922226,2.08771833735469,Cells,Nuc/Cyto Intensity,wv2,ER,intensity,Cells ER
+Cells Intensity-Bckg (Cell) wv2,dropped,c_correlated,Cells Intensity-Bckg(Cyto) wv2,0.9861011490795063,622641.4083091075,3.814786821048562,Cells,Intensity-Bckg (Cell),wv2,ER,intensity,Cells ER
+Cells Intensity-Bckg(Cyto) wv2,dropped,c_correlated,Cells Cyto/Bckg Intensity wv2,0.9793051023344668,399715.4135882521,4.346143360960961,Cells,Intensity-Bckg(Cyto),wv2,ER,intensity,Cells ER
+Cells Total Intensity-Bckg (Cell) wv2,dropped,c_correlated,Cells Total Intensity-Bckg (Cyto) wv2,0.9822671551190073,197137089757.2729,2.8394961174281828,Cells,Total Intensity-Bckg (Cell),wv2,ER,intensity,Cells ER
+Cells Total Intensity-Bckg (Cyto) wv2,kept,,,,60639507368.42256,3.035026218624327,Cells,Total Intensity-Bckg (Cyto),wv2,ER,intensity,Cells ER
+Cells Cell/Bckg Intensity wv2,dropped,c_correlated,Cells Cyto/Bckg Intensity wv2,0.9921768835578704,7.684002618898682,2.980324079497746,Cells,Cell/Bckg Intensity,wv2,ER,intensity,Cells ER
+Cells Cyto/Bckg Intensity wv2,kept,,,,5.018876938529636,4.003860753931033,Cells,Cyto/Bckg Intensity,wv2,ER,intensity,Cells ER
+Cells Cyto Intensity/Global Bckg wv2,dropped,c_correlated,Nuclei Global Bckg Intensity wv3,0.9693210376960893,19.2146935412355,17.613470536908284,Cells,Cyto Intensity/Global Bckg,wv2,ER,background,Cells ER
+Cells Intensity SD (Cell) wv2,dropped,c_correlated,Cells Intensity SD (Cyto) wv2,0.9953008494894601,230755.14353690407,2.629293834457863,Cells,Intensity SD (Cell),wv2,ER,intensity_distribution,Cells ER
+Cells Intensity SD (Cyto) wv2,kept,,,,190617.60409066587,2.295474910856022,Cells,Intensity SD (Cyto),wv2,ER,intensity_distribution,Cells ER
+Cells Max Intensity wv2,dropped,b_dmso_cv_below_threshold,,,137591619.92006034,0.0,Cells,Max Intensity,wv2,ER,intensity,Cells ER
+Cells Skewness wv2,kept,,,,0.004748937870138596,58.787974034660884,Cells,Skewness,wv2,ER,intensity_distribution,Cells ER
+Cells Kurtosis wv2,kept,,,,0.09892928612676422,11.380372924645851,Cells,Kurtosis,wv2,ER,intensity_distribution,Cells ER
+Cells Energy wv2,kept,,,,0.03356752718160773,5.276219604218563,Cells,Energy,wv2,ER,texture,Cells ER
+Cells Entropy wv2,kept,,,,0.0025867173786580364,0.23687057519151453,Cells,Entropy,wv2,ER,texture,Cells ER
+Cells Grey Level Non uniformity wv2,dropped,c_correlated,Nuclei Grey Level Non uniformity wv1,0.9556523286761152,3810.1713796684767,1.4592328289647647,Cells,Grey Level Non uniformity,wv2,ER,texture,Cells ER
+Cells High Grey Level Run Emphasis wv2,dropped,c_correlated,Cells Intensity (Cell) wv2,0.9716578515710537,173.68094588775463,4.89016564390775,Cells,High Grey Level Run Emphasis,wv2,ER,texture,Cells ER
+Cells Low Grey Level Run Emphasis wv2,kept,,,,8.48075077477176e-05,5.763860894808389,Cells,Low Grey Level Run Emphasis,wv2,ER,texture,Cells ER
+Cells Run Length Non uniformity wv2,kept,,,,49226.29030559503,3.708541966325934,Cells,Run Length Non uniformity,wv2,ER,texture,Cells ER
+Cells Intensity (Cell) wv4,dropped,c_correlated,Organelles Intensity wv4,0.9988262508168474,2724446.5846897843,7.424715149827932,Cells,Intensity (Cell),wv4,AGP,intensity,Cells AGP
+Cells Intensity (Cyto) wv4,dropped,c_correlated,Organelles Total Intensity wv4,0.967458570824324,2689086.18262275,7.529673178778795,Cells,Intensity (Cyto),wv4,AGP,intensity,Cells AGP
+Cells Total Intensity (Cell) wv4,dropped,c_correlated,Cells Total Intensity (Cyto) wv4,0.9974533851770533,817184044434.8466,5.659357626220952,Cells,Total Intensity (Cell),wv4,AGP,intensity,Cells AGP
+Cells Total Intensity (Cyto) wv4,dropped,c_correlated,Cells Intensity (Cyto) wv4,0.9889718003006738,324386932019.27295,4.659082592368781,Cells,Total Intensity (Cyto),wv4,AGP,intensity,Cells AGP
+Cells Intensity CV (Cell) wv4,kept,,,,0.0023823977892072625,3.1097485927633244,Cells,Intensity CV (Cell),wv4,AGP,intensity_distribution,Cells AGP
+Cells Intensity CV (Cyto) wv4,dropped,c_correlated,Cells Intensity CV (Cell) wv4,0.9874062941558156,0.0028329117058447395,3.5947698928284573,Cells,Intensity CV (Cyto),wv4,AGP,intensity_distribution,Cells AGP
+Cells Intensity Spreading wv4,dropped,c_correlated,Cells Intensity CV (Cyto) wv3,0.9836001545851801,0.0006263650253503644,0.565215029857605,Cells,Intensity Spreading,wv4,AGP,intensity_distribution,Cells AGP
+Cells Light Flux wv4,kept,,,,35388.792026522766,0.9190297716004961,Cells,Light Flux,wv4,AGP,intensity,Cells AGP
+Cells Bckg Intensity wv4,dropped,c_correlated,Cells Intensity (Cyto) wv4,0.9701603365298561,214197.94800995706,6.887902667459443,Cells,Bckg Intensity,wv4,AGP,background,Cells AGP
+Cells Global Bckg Intensity wv4,kept,,,,67471.59379930534,9.439497944506233,Cells,Global Bckg Intensity,wv4,AGP,background,Cells AGP
+Cells Nuc/Cyto Intensity wv4,dropped,c_correlated,Nuclei Intensity SD wv1,0.9780555827377745,0.024395414190830557,0.9817459858047288,Cells,Nuc/Cyto Intensity,wv4,AGP,intensity,Cells AGP
+Cells Intensity-Bckg (Cell) wv4,dropped,c_correlated,Cells Intensity SD (Cyto) wv4,0.9647945542127125,706671.1333776448,5.804287944082026,Cells,Intensity-Bckg (Cell),wv4,AGP,intensity,Cells AGP
+Cells Intensity-Bckg(Cyto) wv4,dropped,c_correlated,Cells Total Intensity-Bckg (Cyto) wv4,0.9913939542416699,579725.7005328566,6.582705726610626,Cells,Intensity-Bckg(Cyto),wv4,AGP,intensity,Cells AGP
+Cells Total Intensity-Bckg (Cell) wv4,dropped,c_correlated,Cells Total Intensity-Bckg (Cyto) wv4,0.9934067101000209,296477133243.41187,3.6008518467675983,Cells,Total Intensity-Bckg (Cell),wv4,AGP,intensity,Cells AGP
+Cells Total Intensity-Bckg (Cyto) wv4,dropped,c_correlated,Cells Intensity SD (Cyto) wv4,0.9799785135013375,113588514666.00531,3.352854713080913,Cells,Total Intensity-Bckg (Cyto),wv4,AGP,intensity,Cells AGP
+Cells Cell/Bckg Intensity wv4,dropped,c_correlated,Organelles Organelle/Bckg Intensity wv4,0.9944520986563903,0.17419255191679917,1.3326760552368764,Cells,Cell/Bckg Intensity,wv4,AGP,intensity,Cells AGP
+Cells Cyto/Bckg Intensity wv4,kept,,,,0.12188693431166345,1.6829865026718578,Cells,Cyto/Bckg Intensity,wv4,AGP,intensity,Cells AGP
+Cells Cyto Intensity/Global Bckg wv4,kept,,,,0.38512827806206384,8.026620100506774,Cells,Cyto Intensity/Global Bckg,wv4,AGP,background,Cells AGP
+Cells Intensity SD (Cell) wv4,dropped,c_correlated,Cells Intensity SD (Cyto) wv4,0.9952865680247112,366606.90496481437,3.9581902888988068,Cells,Intensity SD (Cell),wv4,AGP,intensity_distribution,Cells AGP
+Cells Intensity SD (Cyto) wv4,kept,,,,393210.83666492644,3.5857131303441725,Cells,Intensity SD (Cyto),wv4,AGP,intensity_distribution,Cells AGP
+Cells Max Intensity wv4,kept,,,,247772616.91553542,39.07554932839707,Cells,Max Intensity,wv4,AGP,intensity,Cells AGP
+Cells Skewness wv4,kept,,,,0.042986192715255285,4.4735527457811255,Cells,Skewness,wv4,AGP,intensity_distribution,Cells AGP
+Cells Kurtosis wv4,kept,,,,0.24748783089055096,5.698078102550987,Cells,Kurtosis,wv4,AGP,intensity_distribution,Cells AGP
+Cells Energy wv4,kept,,,,0.0715074390471522,2.8700397122403274,Cells,Energy,wv4,AGP,texture,Cells AGP
+Cells Entropy wv4,dropped,c_correlated,Cells Run Length Non uniformity wv4,0.9655644540139221,0.03173393914837424,0.34820734178033663,Cells,Entropy,wv4,AGP,texture,Cells AGP
+Cells Grey Level Non uniformity wv4,kept,,,,3392.653368419538,1.1987815049825106,Cells,Grey Level Non uniformity,wv4,AGP,texture,Cells AGP
+Cells High Grey Level Run Emphasis wv4,dropped,c_correlated,Cells Intensity (Cyto) wv4,0.9696394199608187,971.7800333972986,11.622251321963919,Cells,High Grey Level Run Emphasis,wv4,AGP,texture,Cells AGP
+Cells Low Grey Level Run Emphasis wv4,kept,,,,0.002225987236755722,8.443420315598745,Cells,Low Grey Level Run Emphasis,wv4,AGP,texture,Cells AGP
+Cells Run Length Non uniformity wv4,kept,,,,265980.3594498331,2.4730638200318107,Cells,Run Length Non uniformity,wv4,AGP,texture,Cells AGP
+Cells Intensity (Cell) wv5,dropped,c_correlated,Cells High Grey Level Run Emphasis wv5,0.9797979628145623,1018556.3710942382,3.2052276845091847,Cells,Intensity (Cell),wv5,Mito,intensity,Cells Mito
+Cells Intensity (Cyto) wv5,kept,,,,603103.8719768352,4.138657515113028,Cells,Intensity (Cyto),wv5,Mito,intensity,Cells Mito
+Cells Total Intensity (Cell) wv5,dropped,c_correlated,Cells Total Intensity (Cyto) wv5,0.9599955825060266,317403242587.3989,3.134144697290664,Cells,Total Intensity (Cell),wv5,Mito,intensity,Cells Mito
+Cells Total Intensity (Cyto) wv5,kept,,,,90567814279.85733,3.6836017448178557,Cells,Total Intensity (Cyto),wv5,Mito,intensity,Cells Mito
+Cells Intensity CV (Cell) wv5,dropped,c_correlated,Cells Intensity CV (Cyto) wv5,0.998341424039135,0.004865515077467029,3.1261092740586136,Cells,Intensity CV (Cell),wv5,Mito,intensity_distribution,Cells Mito
+Cells Intensity CV (Cyto) wv5,dropped,c_correlated,Cells Intensity CV (Cyto) wv2,0.9931313248443899,0.00819358571982616,3.323183346775386,Cells,Intensity CV (Cyto),wv5,Mito,intensity_distribution,Cells Mito
+Cells Intensity Spreading wv5,dropped,c_correlated,Cells Intensity Spreading wv2,0.9851527726879193,0.0011502100804900825,0.8519657151094105,Cells,Intensity Spreading,wv5,Mito,intensity_distribution,Cells Mito
+Cells Light Flux wv5,dropped,c_correlated,Nuclei Light Flux wv5,1.0,98005.33342886351,2.5365411940407347,Cells,Light Flux,wv5,Mito,intensity,Cells Mito
+Cells Bckg Intensity wv5,kept,,,,93702.21613631569,3.5632680998883712,Cells,Bckg Intensity,wv5,Mito,background,Cells Mito
+Cells Global Bckg Intensity wv5,dropped,c_correlated,Cells Global Bckg Intensity wv3,0.9957507469118455,337193.8315701858,13.290327529598814,Cells,Global Bckg Intensity,wv5,Mito,background,Cells Mito
+Cells Nuc/Cyto Intensity wv5,kept,,,,0.0621869011351749,2.3899104257148838,Cells,Nuc/Cyto Intensity,wv5,Mito,intensity,Cells Mito
+Cells Intensity-Bckg (Cell) wv5,dropped,c_correlated,Nuclei Intensity-Bckg wv2,0.9945926961992649,1598000.6428286664,4.142395884124945,Cells,Intensity-Bckg (Cell),wv5,Mito,intensity,Cells Mito
+Cells Intensity-Bckg(Cyto) wv5,dropped,c_correlated,Cells Intensity-Bckg (Cell) wv2,0.9932074386829484,924171.1307518608,4.678619433375882,Cells,Intensity-Bckg(Cyto),wv5,Mito,intensity,Cells Mito
+Cells Total Intensity-Bckg (Cell) wv5,dropped,c_correlated,Nuclei Total Intensity-Bckg wv2,0.9928279145925104,510864774039.8035,2.488012677840784,Cells,Total Intensity-Bckg (Cell),wv5,Mito,intensity,Cells Mito
+Cells Total Intensity-Bckg (Cyto) wv5,dropped,c_correlated,Cells Total Intensity-Bckg (Cell) wv2,0.9904030793985794,141961976260.91904,2.3880362181711794,Cells,Total Intensity-Bckg (Cyto),wv5,Mito,intensity,Cells Mito
+Cells Cell/Bckg Intensity wv5,dropped,c_correlated,Cells Cell/Bckg Intensity wv2,0.9969955892093979,12.761485495013831,3.1905622788094035,Cells,Cell/Bckg Intensity,wv5,Mito,intensity,Cells Mito
+Cells Cyto/Bckg Intensity wv5,dropped,c_correlated,Cells Cyto/Bckg Intensity wv2,0.996702541600528,7.833492749759715,3.99634661929055,Cells,Cyto/Bckg Intensity,wv5,Mito,intensity,Cells Mito
+Cells Cyto Intensity/Global Bckg wv5,dropped,c_correlated,Cells Cyto Intensity/Global Bckg wv2,0.9952544737776802,29.643733854594952,19.236211234122255,Cells,Cyto Intensity/Global Bckg,wv5,Mito,background,Cells Mito
+Cells Intensity SD (Cell) wv5,dropped,c_correlated,Nuclei Intensity SD wv5,0.9872840347808972,630669.316375437,2.1278850832528877,Cells,Intensity SD (Cell),wv5,Mito,intensity_distribution,Cells Mito
+Cells Intensity SD (Cyto) wv5,dropped,c_correlated,Cells Intensity SD (Cell) wv5,0.9928030178268628,481220.6980243345,1.7655677091318736,Cells,Intensity SD (Cyto),wv5,Mito,intensity_distribution,Cells Mito
+Cells Max Intensity wv5,kept,,,,126267757.10407242,12.307193306143573,Cells,Max Intensity,wv5,Mito,intensity,Cells Mito
+Cells Skewness wv5,kept,,,,0.007430477102719306,367.23689124473054,Cells,Skewness,wv5,Mito,intensity_distribution,Cells Mito
+Cells Kurtosis wv5,kept,,,,0.04232126046645544,12.160469166382905,Cells,Kurtosis,wv5,Mito,intensity_distribution,Cells Mito
+Cells Energy wv5,kept,,,,0.017645407272606023,1.2100034459709925,Cells,Energy,wv5,Mito,texture,Cells Mito
+Cells Entropy wv5,kept,,,,0.0011160839654899952,0.17110622284584767,Cells,Entropy,wv5,Mito,texture,Cells Mito
+Cells Grey Level Non uniformity wv5,dropped,c_correlated,Cells Grey Level Non uniformity wv2,0.9924857217714378,2855.6661688232866,1.4988758269856823,Cells,Grey Level Non uniformity,wv5,Mito,texture,Cells Mito
+Cells High Grey Level Run Emphasis wv5,kept,,,,1031.9403533288144,5.386611635395954,Cells,High Grey Level Run Emphasis,wv5,Mito,texture,Cells Mito
+Cells Low Grey Level Run Emphasis wv5,kept,,,,3.451229336609841e-05,5.32884538777108,Cells,Low Grey Level Run Emphasis,wv5,Mito,texture,Cells Mito
+Cells Run Length Non uniformity wv5,dropped,c_correlated,Nuclei Run Length Non uniformity wv5,0.9514513146130542,86858.05787003104,2.7991613500675245,Cells,Run Length Non uniformity,wv5,Mito,texture,Cells Mito
+Organelles Cells with Org wv4,dropped,c_correlated,Nuclei Nuclei Count wv1,0.9997752808286159,860809.6662895927,12.3156474985774,Organelles,Cells with Org,wv4,AGP,count_density,Organelles AGP
+Organelles Org per Cell wv4,dropped,c_correlated,Organelles Neighbor Count wv4,0.9504372851034822,0.42059144283423655,5.00934918394073,Organelles,Org per Cell,wv4,AGP,count_density,Organelles AGP
+Organelles Area wv4,kept,,,,88.53634969457865,3.5794476744760084,Organelles,Area,wv4,AGP,morphology,Organelles AGP
+Organelles Total Area wv4,kept,,,,1193.9686049323577,6.000393977369446,Organelles,Total Area,wv4,AGP,morphology,Organelles AGP
+Organelles Form Factor wv4,kept,,,,0.0007071693792204666,1.409343422954815,Organelles,Form Factor,wv4,AGP,morphology,Organelles AGP
+Organelles Elongation wv4,kept,,,,2.514965021872714e-05,0.506372212700603,Organelles,Elongation,wv4,AGP,morphology,Organelles AGP
+Organelles Compactness wv4,kept,,,,0.0038523399818678134,0.989006840482033,Organelles,Compactness,wv4,AGP,morphology,Organelles AGP
+Organelles Chord Ratio wv4,kept,,,,8.003238281098716e-05,1.1493562945762517,Organelles,Chord Ratio,wv4,AGP,morphology,Organelles AGP
+Organelles Gyration Radius wv4,dropped,c_correlated,Organelles Area wv4,0.961393921371833,0.09847933534118954,2.556318252058993,Organelles,Gyration Radius,wv4,AGP,morphology,Organelles AGP
+Organelles Intensity wv4,dropped,c_correlated,Organelles Intensity-Bckg wv4,0.9977935297331413,3210879.4395559826,7.929988926002346,Organelles,Intensity,wv4,AGP,intensity,Organelles AGP
+Organelles Total Intensity wv4,kept,,,,116617973158.81508,6.477049676457558,Organelles,Total Intensity,wv4,AGP,intensity,Organelles AGP
+Organelles Intensity CV wv4,kept,,,,0.0003454568555358136,3.6779148350080635,Organelles,Intensity CV,wv4,AGP,intensity_distribution,Organelles AGP
+Organelles Organelle/Cyto Intensity wv4,kept,,,,0.0027497394002106625,0.7470739018689521,Organelles,Organelle/Cyto Intensity,wv4,AGP,intensity,Organelles AGP
+Organelles Organelle/Bckg Intensity wv4,dropped,c_correlated,Cells Cyto/Bckg Intensity wv4,0.9833124822220415,0.2213091267326001,2.536412665838251,Organelles,Organelle/Bckg Intensity,wv4,AGP,intensity,Organelles AGP
+Organelles Intensity/Global Bckg wv4,dropped,c_correlated,Cells Cyto Intensity/Global Bckg wv4,0.9791945743428381,0.5176204785177392,8.219132364467242,Organelles,Intensity/Global Bckg,wv4,AGP,background,Organelles AGP
+Organelles Intensity Spreading wv4,dropped,b_dmso_cv_below_threshold,,,1.1431983367727465e-05,0.0763054217001268,Organelles,Intensity Spreading,wv4,AGP,intensity_distribution,Organelles AGP
+Organelles Intensity-Bckg wv4,dropped,c_correlated,Cells Intensity (Cyto) wv4,0.9930771081152169,1835317.216987332,8.955191622169638,Organelles,Intensity-Bckg,wv4,AGP,intensity,Organelles AGP
+Organelles Total Intensity-Bckg wv4,dropped,c_correlated,Organelles Total Intensity wv4,0.9942095306431734,64006094808.6398,8.653572764234239,Organelles,Total Intensity-Bckg,wv4,AGP,intensity,Organelles AGP
+Organelles Spacing wv4,kept,,,,0.18498926236218088,2.1499984887126447,Organelles,Spacing,wv4,AGP,count_density,Organelles AGP
+Organelles Neighbor Count wv4,kept,,,,0.008491286470809207,1.4670519036837326,Organelles,Neighbor Count,wv4,AGP,count_density,Organelles AGP

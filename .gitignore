@@ -182,7 +182,10 @@ cython_debug/
 # --- Winter Omics Hackathon: data and outputs ---
 /data/*
 !/data/raw/
-results/
+results/*
+!results/*.csv
+!results/*.json
+!results/figures/
 /models/
 *.parquet
 *.csv.gz
@@ -193,4 +196,6 @@ results/
 artifacts/*
 !artifacts/.gitkeep
 !data/**/.gitkeep
-!results/.gitkeep
+
+# public reference data (downloaded by scripts/run_bonus_reference.py)
+data/external/

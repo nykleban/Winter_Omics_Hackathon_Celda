@@ -1,0 +1,27 @@
+feature,spearman_vs_dose,p_trend,q_trend
+Nuclei Nuclei Count wv1,-0.42368,0.06285,0.09972
+Nuclei Area wv1,0.68187,0.00165,0.0143
+Nuclei Intensity wv1,-0.41706,0.07385,0.10667
+Nuclei Max Intensity wv1,-0.32107,0.1699,0.22087
+Cells Cell Count wv5,-0.42368,0.0652,0.09972
+Cells Area wv5,0.7249,0.00065,0.00845
+Cells Intensity (Cell) wv5,-0.53623,0.0157,0.0546
+Cells Max Intensity wv5,-0.14818,0.5296,0.57373
+Organelles Cells with Org wv4,-0.25487,0.27455,0.31036
+Organelles Org per Cell wv4,0.56105,0.0117,0.0507
+Organelles Area wv4,0.06124,0.79585,0.79585
+Organelles Intensity wv4,0.29459,0.2053,0.2538
+Organelles 1 Cells with Org wv3,-0.32273,0.1636,0.22087
+Organelles 1 Org per Cell wv3,0.50478,0.02485,0.05874
+Organelles 1 Area wv3,-0.28963,0.21475,0.2538
+Organelles 1 Intensity wv3,-0.4452,0.05305,0.09972
+Organelles 2 Cells with Org wv3,-0.42368,0.06145,0.09972
+Organelles 2 Average Fiber Length wv3,-0.52961,0.0168,0.0546
+Organelles 2 Intensity wv3,-0.52299,0.02165,0.05629
+"DNA total, area x mean intensity (if 'Intensity' is a mean)",0.10592,0.65315,0.67928
+Nuclear fraction of cell area,-0.60739,0.00585,0.03803
+Cytoplasm area (cell - nucleus),0.73648,0.00025,0.0065
+Fraction of cells with wv4 organelles,0.57098,0.00945,0.04914
+Fraction of cells with wv3 organelles (1),0.46175,0.0446,0.09663
+Total wv4 organelle area per cell,0.51306,0.0212,0.05629
+Total wv3 organelle (1) area per cell,0.43361,0.0582,0.09972

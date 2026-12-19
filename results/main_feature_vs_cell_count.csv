@@ -1,0 +1,107 @@
+feature,r_with_log_cell_count,object,measure,channel,structure,class,block,abs_r
+Cells Kurtosis wv5,0.9388,Cells,Kurtosis,wv5,Mito,intensity_distribution,Cells Mito,0.9388
+Nuclei Global Bckg Intensity wv3,0.9387,Nuclei,Global Bckg Intensity,wv3,RNA,background,Nuclei RNA,0.9387
+Nuclei Intensity/Global Bckg wv5,-0.9326,Nuclei,Intensity/Global Bckg,wv5,Mito,background,Nuclei Mito,0.9326
+Nuclei Intensity CV wv5,-0.9138,Nuclei,Intensity CV,wv5,Mito,intensity_distribution,Nuclei Mito,0.9138
+Nuclei Intensity CV wv1,-0.8724,Nuclei,Intensity CV,wv1,DNA,intensity_distribution,Nuclei DNA,0.8724
+Cells Intensity SD (Cyto) wv2,-0.8675,Cells,Intensity SD (Cyto),wv2,ER,intensity_distribution,Cells ER,0.8675
+Nuclei Intensity SD wv1,-0.8667,Nuclei,Intensity SD,wv1,DNA,intensity_distribution,Nuclei DNA,0.8667
+Nuclei Total Intensity-Bckg wv1,-0.8584,Nuclei,Total Intensity-Bckg,wv1,DNA,intensity,Nuclei DNA,0.8584
+Nuclei Light Flux wv3,-0.8522,Nuclei,Light Flux,wv3,RNA,intensity,Nuclei RNA,0.8522
+Cells Light Flux wv4,-0.8503,Cells,Light Flux,wv4,AGP,intensity,Cells AGP,0.8503
+Nuclei Run Length Non uniformity wv5,-0.8375,Nuclei,Run Length Non uniformity,wv5,Mito,texture,Nuclei Mito,0.8375
+Organelles Compactness wv4,0.8363,Organelles,Compactness,wv4,AGP,morphology,Organelles AGP,0.8363
+Cells Nuc/Cyto Intensity wv5,-0.8249,Cells,Nuc/Cyto Intensity,wv5,Mito,intensity,Cells Mito,0.8249
+Organelles Form Factor wv4,-0.8186,Organelles,Form Factor,wv4,AGP,morphology,Organelles AGP,0.8186
+Nuclei Run Length Non uniformity wv3,-0.8181,Nuclei,Run Length Non uniformity,wv3,RNA,texture,Nuclei RNA,0.8181
+Cells Total Intensity-Bckg (Cyto) wv2,-0.8,Cells,Total Intensity-Bckg (Cyto),wv2,ER,intensity,Cells ER,0.8
+Nuclei Kurtosis wv2,0.7941,Nuclei,Kurtosis,wv2,ER,intensity_distribution,Nuclei ER,0.7941
+Nuclei Energy wv1,-0.7936,Nuclei,Energy,wv1,DNA,texture,Nuclei DNA,0.7936
+Nuclei Low Grey Level Run Emphasis wv3,0.793,Nuclei,Low Grey Level Run Emphasis,wv3,RNA,texture,Nuclei RNA,0.793
+Cells Cyto/Bckg Intensity wv2,-0.7894,Cells,Cyto/Bckg Intensity,wv2,ER,intensity,Cells ER,0.7894
+Nuclei Skewness wv5,0.7712,Nuclei,Skewness,wv5,Mito,intensity_distribution,Nuclei Mito,0.7712
+Cells Total Intensity-Bckg (Cyto) wv3,-0.7712,Cells,Total Intensity-Bckg (Cyto),wv3,RNA,intensity,Cells RNA,0.7712
+Nuclei Grey Level Non uniformity wv1,0.7628,Nuclei,Grey Level Non uniformity,wv1,DNA,texture,Nuclei DNA,0.7628
+Cells High Grey Level Run Emphasis wv5,-0.758,Cells,High Grey Level Run Emphasis,wv5,Mito,texture,Cells Mito,0.758
+Nuclei Global Bckg Intensity wv1,0.7528,Nuclei,Global Bckg Intensity,wv1,DNA,background,Nuclei DNA,0.7528
+Nuclei Form Factor wv1,0.7467,Nuclei,Form Factor,wv1,DNA,morphology,Nuclei DNA,0.7467
+Nuclei Skewness wv2,0.7406,Nuclei,Skewness,wv2,ER,intensity_distribution,Nuclei ER,0.7406
+Cells Nuc/Cell Area wv3,0.7324,Cells,Nuc/Cell Area,wv3,RNA,morphology,Cells RNA,0.7324
+Cells Entropy wv2,-0.7302,Cells,Entropy,wv2,ER,texture,Cells ER,0.7302
+Cells Intensity (Cell) wv2,-0.7297,Cells,Intensity (Cell),wv2,ER,intensity,Cells ER,0.7297
+Nuclei Low Grey Level Run Emphasis wv2,0.7207,Nuclei,Low Grey Level Run Emphasis,wv2,ER,texture,Nuclei ER,0.7207
+Organelles Total Area wv4,0.7062,Organelles,Total Area,wv4,AGP,morphology,Organelles AGP,0.7062
+Nuclei Total Intensity wv1,-0.7013,Nuclei,Total Intensity,wv1,DNA,intensity,Nuclei DNA,0.7013
+Nuclei Entropy wv2,-0.696,Nuclei,Entropy,wv2,ER,texture,Nuclei ER,0.696
+Cells Run Length Non uniformity wv2,-0.6857,Cells,Run Length Non uniformity,wv2,ER,texture,Cells ER,0.6857
+Nuclei Light Flux wv1,0.659,Nuclei,Light Flux,wv1,DNA,intensity,Nuclei DNA,0.659
+Cells Intensity (Cyto) wv3,-0.6425,Cells,Intensity (Cyto),wv3,RNA,intensity,Cells RNA,0.6425
+Cells Grey Level Non uniformity wv4,0.6381,Cells,Grey Level Non uniformity,wv4,AGP,texture,Cells AGP,0.6381
+Cells Elongation wv3,0.6183,Cells,Elongation,wv3,RNA,morphology,Cells RNA,0.6183
+Nuclei Low Grey Level Run Emphasis wv1,-0.6068,Nuclei,Low Grey Level Run Emphasis,wv1,DNA,texture,Nuclei DNA,0.6068
+Cells Form Factor wv3,-0.603,Cells,Form Factor,wv3,RNA,morphology,Cells RNA,0.603
+Cells Total Intensity (Cyto) wv3,-0.5911,Cells,Total Intensity (Cyto),wv3,RNA,intensity,Cells RNA,0.5911
+Cells Kurtosis wv2,0.5862,Cells,Kurtosis,wv2,ER,intensity_distribution,Cells ER,0.5862
+Nuclei Intensity CV wv3,-0.5753,Nuclei,Intensity CV,wv3,RNA,intensity_distribution,Nuclei RNA,0.5753
+Cells Chord Ratio wv3,0.5666,Cells,Chord Ratio,wv3,RNA,morphology,Cells RNA,0.5666
+Cells Total Intensity (Cyto) wv5,-0.5644,Cells,Total Intensity (Cyto),wv5,Mito,intensity,Cells Mito,0.5644
+Cells Total Intensity (Cyto) wv2,-0.5585,Cells,Total Intensity (Cyto),wv2,ER,intensity,Cells ER,0.5585
+Nuclei Minor Axis wv1,0.552,Nuclei,Minor Axis,wv1,DNA,morphology,Nuclei DNA,0.552
+Cells Intensity (Cyto) wv2,-0.5476,Cells,Intensity (Cyto),wv2,ER,intensity,Cells ER,0.5476
+Cells Intensity (Cyto) wv5,-0.5465,Cells,Intensity (Cyto),wv5,Mito,intensity,Cells Mito,0.5465
+Nuclei Light Flux wv2,-0.546,Nuclei,Light Flux,wv2,ER,intensity,Nuclei ER,0.546
+Cells Compactness wv3,-0.5429,Cells,Compactness,wv3,RNA,morphology,Cells RNA,0.5429
+Cells Skewness wv3,0.5301,Cells,Skewness,wv3,RNA,intensity_distribution,Cells RNA,0.5301
+Nuclei Kurtosis wv5,0.5273,Nuclei,Kurtosis,wv5,Mito,intensity_distribution,Nuclei Mito,0.5273
+Cells Entropy wv5,-0.5193,Cells,Entropy,wv5,Mito,texture,Cells Mito,0.5193
+Nuclei Max Intensity wv1,-0.5129,Nuclei,Max Intensity,wv1,DNA,intensity,Nuclei DNA,0.5129
+Organelles Neighbor Count wv4,0.511,Organelles,Neighbor Count,wv4,AGP,count_density,Organelles AGP,0.511
+Organelles Area wv4,0.5051,Organelles,Area,wv4,AGP,morphology,Organelles AGP,0.5051
+Nuclei Displacement wv1,-0.4843,Nuclei,Displacement,wv1,DNA,morphology,Nuclei DNA,0.4843
+Nuclei Run Length Non uniformity wv1,-0.4732,Nuclei,Run Length Non uniformity,wv1,DNA,texture,Nuclei DNA,0.4732
+Cells Major Axis Angle wv3,0.4503,Cells,Major Axis Angle,wv3,RNA,position,Cells RNA,0.4503
+Cells Skewness wv4,0.449,Cells,Skewness,wv4,AGP,intensity_distribution,Cells AGP,0.449
+Nuclei Elongation wv1,0.4483,Nuclei,Elongation,wv1,DNA,morphology,Nuclei DNA,0.4483
+Cells Low Grey Level Run Emphasis wv5,-0.4186,Cells,Low Grey Level Run Emphasis,wv5,Mito,texture,Cells Mito,0.4186
+Organelles Intensity CV wv4,0.409,Organelles,Intensity CV,wv4,AGP,intensity_distribution,Organelles AGP,0.409
+Cells Cyto/Bckg Intensity wv4,-0.4039,Cells,Cyto/Bckg Intensity,wv4,AGP,intensity,Cells AGP,0.4039
+Nuclei Max Intensity wv3,-0.3917,Nuclei,Max Intensity,wv3,RNA,intensity,Nuclei RNA,0.3917
+Cells Max Intensity wv3,-0.3639,Cells,Max Intensity,wv3,RNA,intensity,Cells RNA,0.3639
+Cells Area wv3,0.3302,Cells,Area,wv3,RNA,morphology,Cells RNA,0.3302
+Cells Intensity CV (Cell) wv4,-0.3098,Cells,Intensity CV (Cell),wv4,AGP,intensity_distribution,Cells AGP,0.3098
+Cells Global Bckg Intensity wv4,0.3059,Cells,Global Bckg Intensity,wv4,AGP,background,Cells AGP,0.3059
+Nuclei Skewness wv1,-0.2943,Nuclei,Skewness,wv1,DNA,intensity_distribution,Nuclei DNA,0.2943
+Cells Low Grey Level Run Emphasis wv4,0.2873,Cells,Low Grey Level Run Emphasis,wv4,AGP,texture,Cells AGP,0.2873
+Nuclei Skewness wv3,0.2855,Nuclei,Skewness,wv3,RNA,intensity_distribution,Nuclei RNA,0.2855
+Organelles Organelle/Cyto Intensity wv4,0.2849,Organelles,Organelle/Cyto Intensity,wv4,AGP,intensity,Organelles AGP,0.2849
+Organelles Elongation wv4,0.2844,Organelles,Elongation,wv4,AGP,morphology,Organelles AGP,0.2844
+Nuclei Kurtosis wv1,0.2782,Nuclei,Kurtosis,wv1,DNA,intensity_distribution,Nuclei DNA,0.2782
+Cells Cyto Intensity/Global Bckg wv4,-0.2726,Cells,Cyto Intensity/Global Bckg,wv4,AGP,background,Cells AGP,0.2726
+Cells Max Intensity wv5,0.2598,Cells,Max Intensity,wv5,Mito,intensity,Cells Mito,0.2598
+Nuclei cg Y wv1,-0.2432,Nuclei,cg Y,wv1,DNA,position,Nuclei DNA,0.2432
+Nuclei Entropy wv5,-0.2042,Nuclei,Entropy,wv5,Mito,texture,Nuclei Mito,0.2042
+Cells Energy wv3,0.1964,Cells,Energy,wv3,RNA,texture,Cells RNA,0.1964
+Cells Skewness wv2,-0.1827,Cells,Skewness,wv2,ER,intensity_distribution,Cells ER,0.1827
+Cells Intensity SD (Cyto) wv4,-0.1747,Cells,Intensity SD (Cyto),wv4,AGP,intensity_distribution,Cells AGP,0.1747
+Nuclei Entropy wv3,-0.1712,Nuclei,Entropy,wv3,RNA,texture,Nuclei RNA,0.1712
+Cells Bckg Intensity wv5,0.1692,Cells,Bckg Intensity,wv5,Mito,background,Cells Mito,0.1692
+Cells Energy wv2,0.1495,Cells,Energy,wv2,ER,texture,Cells ER,0.1495
+Cells Low Grey Level Run Emphasis wv2,-0.1355,Cells,Low Grey Level Run Emphasis,wv2,ER,texture,Cells ER,0.1355
+Cells Major Axis wv3,0.1177,Cells,Major Axis,wv3,RNA,morphology,Cells RNA,0.1177
+Cells Max Intensity wv4,-0.117,Cells,Max Intensity,wv4,AGP,intensity,Cells AGP,0.117
+Organelles Chord Ratio wv4,-0.1121,Organelles,Chord Ratio,wv4,AGP,morphology,Organelles AGP,0.1121
+Cells cg X wv3,0.1114,Cells,cg X,wv3,RNA,position,Cells RNA,0.1114
+Nuclei Perimeter wv1,0.1113,Nuclei,Perimeter,wv1,DNA,morphology,Nuclei DNA,0.1113
+Cells Energy wv4,-0.0815,Cells,Energy,wv4,AGP,texture,Cells AGP,0.0815
+Cells Kurtosis wv3,0.0776,Cells,Kurtosis,wv3,RNA,intensity_distribution,Cells RNA,0.0776
+Nuclei Max Intensity wv5,0.0764,Nuclei,Max Intensity,wv5,Mito,intensity,Nuclei Mito,0.0764
+Nuclei Major Axis Angle wv1,-0.0734,Nuclei,Major Axis Angle,wv1,DNA,position,Nuclei DNA,0.0734
+Organelles Total Intensity wv4,0.0683,Organelles,Total Intensity,wv4,AGP,intensity,Organelles AGP,0.0683
+Cells Run Length Non uniformity wv4,0.0585,Cells,Run Length Non uniformity,wv4,AGP,texture,Cells AGP,0.0585
+Organelles Spacing wv4,-0.0582,Organelles,Spacing,wv4,AGP,count_density,Organelles AGP,0.0582
+Cells Bckg Intensity wv3,-0.0476,Cells,Bckg Intensity,wv3,RNA,background,Cells RNA,0.0476
+Cells Skewness wv5,-0.0126,Cells,Skewness,wv5,Mito,intensity_distribution,Cells Mito,0.0126
+Nuclei Kurtosis wv3,-0.0116,Nuclei,Kurtosis,wv3,RNA,intensity_distribution,Nuclei RNA,0.0116
+Cells Energy wv5,0.0094,Cells,Energy,wv5,Mito,texture,Cells Mito,0.0094
+Cells Kurtosis wv4,0.0058,Cells,Kurtosis,wv4,AGP,intensity_distribution,Cells AGP,0.0058
+Cells Low Grey Level Run Emphasis wv3,0.0046,Cells,Low Grey Level Run Emphasis,wv3,RNA,texture,Cells RNA,0.0046
