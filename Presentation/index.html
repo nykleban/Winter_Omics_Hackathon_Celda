@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cell Painting: анімації для доповіді</title>
+<meta name="claude:search" content="Чотири білі слайди 16:9 з анімаціями за реальними результатами аналізу Cell Painting: воронка відбору ознак і відтворюваність, планшет із 52 лунок і дозозалежність, PCA з розрізненням сполук, схематична клітина сполуки X з виключенням класів механізму. Кожен слайд запускається автоматично і має кнопку повтору.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#222;--grey:#5B6472;--line:#E3E6EB}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--navy);font-family:'Source Sans 3',system-ui,sans-serif}
+header.top{max-width:1200px;margin:0 auto;padding:24px 20px 4px}
+header.top h1{font-size:20px;margin:0 0 4px}
+header.top p{margin:0;color:var(--grey);font-size:14px}
+main{max-width:1200px;margin:0 auto;padding:12px 20px 48px}
+figure.slide{margin:24px 0 0}
+.frame{border:1px solid #D1D5DB;background:#fff}
+.frame svg{display:block;width:100%;height:auto}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--grey)}
+button.re{font:inherit;font-size:13px;border:1px solid #9CA3AF;background:#fff;color:#222;padding:5px 12px;border-radius:0;cursor:pointer}
+button.re:hover{background:#F3F4F6}
+button.re:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+body.pres{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#fff}
+body.pres header.top{display:none}
+body.pres main{padding:0;max-width:none;width:100%}
+body.pres figure.slide{margin:0 auto;width:min(100vw,177.78vh)}
+body.pres .frame{border:0}
+body.pres .bar{display:none}
+#hint{display:none}
+body.pres #hint{display:block;position:fixed;right:14px;bottom:8px;font-size:12px;color:#9CA3AF;opacity:.9;pointer-events:none}
+.frame svg{will-change:transform;text-rendering:optimizeSpeed}
+.frame{contain:layout paint}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Cell Painting: анімації до доповіді</h1>
+<p>Кожна анімація малюється з наших таблиць у results/, тому числа на ній збігаються зі звітом.</p><p style="margin-top:10px"><button class="re" id="presbtn" type="button">▶ Режим презентації</button> <span style="font-size:13px;color:#5B6472;margin-left:8px">стрілки ← → перемикають слайди, G повертає до списку, F повний екран</span></p>
+</header>
+<main id="main"></main>
+<script>
+const D = {"feat": [{"ch": "wv1", "st": "corr"}, {"ch": "wv1", "st": "corr"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "corr"}, {"ch": "wv1", "st": "corr"}, {"ch": "wv1", "st": "corr"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "corr"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "corr"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "corr"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "corr"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "corr"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "corr"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "cv"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "corr"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv1", "st": "kept"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "cv"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "cv"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "corr"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv2", "st": "kept"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "cv"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv3", "st": "kept"}, {"ch": "wv3", "st": "corr"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "cv"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "corr"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv4", "st": "kept"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "corr"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "kept"}, {"ch": "wv5", "st": "corr"}], "cond": [{"condition": "Piperine EC90", "compound": "Piperine", "dose": "EC90", "pct_dmso": 68.0579, "effect_strength": 12.3832, "reproducibility": 0.9561}, {"condition": "Piperine EC50", "compound": "Piperine", "dose": "EC50", "pct_dmso": 88.1942, "effect_strength": 5.2509, "reproducibility": 0.9413}, {"condition": "Piperine EC20", "compound": "Piperine", "dose": "EC20", "pct_dmso": 109.4696, "effect_strength": 1.8834, "reproducibility": 0.5631}, {"condition": "Cmpd 1 EC90", "compound": "Cmpd 1", "dose": "EC90", "pct_dmso": 40.4805, "effect_strength": 9.0614, "reproducibility": 0.9745}, {"condition": "Cmpd 1 EC50", "compound": "Cmpd 1", "dose": "EC50", "pct_dmso": 88.8676, "effect_strength": 5.1375, "reproducibility": 0.8925}, {"condition": "Cmpd 1 EC20", "compound": "Cmpd 1", "dose": "EC20", "pct_dmso": 97.4476, "effect_strength": 1.3701, "reproducibility": 0.1868}, {"condition": "Cmpd 2 EC90", "compound": "Cmpd 2", "dose": "EC90", "pct_dmso": 12.5208, "effect_strength": 16.7652, "reproducibility": 0.9786}, {"condition": "Cmpd 2 EC50", "compound": "Cmpd 2", "dose": "EC50", "pct_dmso": 45.3442, "effect_strength": 6.9435, "reproducibility": 0.9549}, {"condition": "Cmpd 2 EC20", "compound": "Cmpd 2", "dose": "EC20", "pct_dmso": 67.4343, "effect_strength": 6.4791, "reproducibility": 0.5854}, {"condition": "Cmpd 3 EC90", "compound": "Cmpd 3", "dose": "EC90", "pct_dmso": 31.6678, "effect_strength": 7.4116, "reproducibility": 0.9318}, {"condition": "Cmpd 3 EC50", "compound": "Cmpd 3", "dose": "EC50", "pct_dmso": 46.2504, "effect_strength": 11.4876, "reproducibility": 0.8047}, {"condition": "Cmpd 3 EC20", "compound": "Cmpd 3", "dose": "EC20", "pct_dmso": 94.6541, "effect_strength": 1.9003, "reproducibility": 0.7614}], "wells": [{"well": "B2", "condition": "DMSO", "compound": "DMSO", "dose": "control", "cells": 2463.0, "PC1": -9.4501, "PC2": 4.0403}, {"well": "B3", "condition": "DMSO", "compound": "DMSO", "dose": "control", "cells": 3098.0, "PC1": -9.7986, "PC2": 3.0264}, {"well": "B4", "condition": "DMSO", "compound": "DMSO", "dose": "control", "cells": 3260.0, "PC1": -14.068, "PC2": 0.7668}, {"well": "B5", "condition": "DMSO", "compound": "DMSO", "dose": "control", "cells": 3207.0, "PC1": -11.7072, "PC2": 0.3012}, {"well": "C2", "condition": "Piperine EC90", "compound": "Piperine", "dose": "EC90", "cells": 1889.0, "PC1": 9.9711, "PC2": 4.2928}, {"well": "C3", "condition": "Piperine EC90", "compound": "Piperine", "dose": "EC90", "cells": 1876.0, "PC1": 3.7111, "PC2": -3.0938}, {"well": "C4", "condition": "Piperine EC90", "compound": "Piperine", "dose": "EC90", "cells": 2315.0, "PC1": 3.7497, "PC2": -2.9864}, {"well": "C5", "condition": "Piperine EC90", "compound": "Piperine", "dose": "EC90", "cells": 2106.0, "PC1": 7.838, "PC2": 0.2395}, {"well": "D2", "condition": "Piperine EC50", "compound": "Piperine", "dose": "EC50", "cells": 2454.0, "PC1": 0.0156, "PC2": 0.5171}, {"well": "D3", "condition": "Piperine EC50", "compound": "Piperine", "dose": "EC50", "cells": 2917.0, "PC1": -1.6643, "PC2": -0.4116}, {"well": "D4", "condition": "Piperine EC50", "compound": "Piperine", "dose": "EC50", "cells": 2166.0, "PC1": 3.8858, "PC2": 2.7106}, {"well": "D5", "condition": "Piperine EC50", "compound": "Piperine", "dose": "EC50", "cells": 3071.0, "PC1": -3.6605, "PC2": -0.5967}, {"well": "E2", "condition": "Piperine EC20", "compound": "Piperine", "dose": "EC20", "cells": 3010.0, "PC1": -13.2179, "PC2": 1.8167}, {"well": "E3", "condition": "Piperine EC20", "compound": "Piperine", "dose": "EC20", "cells": 3167.0, "PC1": -10.4033, "PC2": 0.3634}, {"well": "E4", "condition": "Piperine EC20", "compound": "Piperine", "dose": "EC20", "cells": 3859.0, "PC1": -17.2561, "PC2": 0.2711}, {"well": "E5", "condition": "Piperine EC20", "compound": "Piperine", "dose": "EC20", "cells": 3131.0, "PC1": -17.0371, "PC2": -1.133}, {"well": "F2", "condition": "Cmpd 1 EC90", "compound": "Cmpd 1", "dose": "EC90", "cells": 1329.0, "PC1": 2.9104, "PC2": -9.8879}, {"well": "F3", "condition": "Cmpd 1 EC90", "compound": "Cmpd 1", "dose": "EC90", "cells": 1181.0, "PC1": 1.3707, "PC2": -12.3062}, {"well": "F4", "condition": "Cmpd 1 EC90", "compound": "Cmpd 1", "dose": "EC90", "cells": 1229.0, "PC1": 3.046, "PC2": -11.9271}, {"well": "F5", "condition": "Cmpd 1 EC90", "compound": "Cmpd 1", "dose": "EC90", "cells": 1130.0, "PC1": 6.0514, "PC2": -9.9774}, {"well": "G2", "condition": "Cmpd 1 EC50", "compound": "Cmpd 1", "dose": "EC50", "cells": 2375.0, "PC1": -0.8352, "PC2": 1.6284}, {"well": "G3", "condition": "Cmpd 1 EC50", "compound": "Cmpd 1", "dose": "EC50", "cells": 2836.0, "PC1": -3.4954, "PC2": -0.5549}, {"well": "G4", "condition": "Cmpd 1 EC50", "compound": "Cmpd 1", "dose": "EC50", "cells": 3388.0, "PC1": -10.2222, "PC2": -1.5346}, {"well": "G5", "condition": "Cmpd 1 EC50", "compound": "Cmpd 1", "dose": "EC50", "cells": 2090.0, "PC1": 2.5548, "PC2": 2.3497}, {"well": "H2", "condition": "Cmpd 1 EC20", "compound": "Cmpd 1", "dose": "EC20", "cells": 2883.0, "PC1": -9.8648, "PC2": 7.2276}, {"well": "H3", "condition": "Cmpd 1 EC20", "compound": "Cmpd 1", "dose": "EC20", "cells": 3028.0, "PC1": -6.0976, "PC2": 4.82}, {"well": "H4", "condition": "Cmpd 1 EC20", "compound": "Cmpd 1", "dose": "EC20", "cells": 3072.0, "PC1": -14.1386, "PC2": 3.1113}, {"well": "H5", "condition": "Cmpd 1 EC20", "compound": "Cmpd 1", "dose": "EC20", "cells": 2738.0, "PC1": -4.6501, "PC2": 4.0089}, {"well": "I2", "condition": "Cmpd 2 EC90", "compound": "Cmpd 2", "dose": "EC90", "cells": 338.0, "PC1": 12.4616, "PC2": -3.1681}, {"well": "I3", "condition": "Cmpd 2 EC90", "compound": "Cmpd 2", "dose": "EC90", "cells": 256.0, "PC1": 14.6639, "PC2": -0.1636}, {"well": "I4", "condition": "Cmpd 2 EC90", "compound": "Cmpd 2", "dose": "EC90", "cells": 513.0, "PC1": 12.4733, "PC2": -3.757}, {"well": "I5", "condition": "Cmpd 2 EC90", "compound": "Cmpd 2", "dose": "EC90", "cells": 399.0, "PC1": 12.9761, "PC2": -2.8584}, {"well": "J2", "condition": "Cmpd 2 EC50", "compound": "Cmpd 2", "dose": "EC50", "cells": 1107.0, "PC1": 3.5824, "PC2": -7.9911}, {"well": "J3", "condition": "Cmpd 2 EC50", "compound": "Cmpd 2", "dose": "EC50", "cells": 1390.0, "PC1": -0.455, "PC2": -12.3365}, {"well": "J4", "condition": "Cmpd 2 EC50", "compound": "Cmpd 2", "dose": "EC50", "cells": 1162.0, "PC1": -0.5503, "PC2": -12.3758}, {"well": "J5", "condition": "Cmpd 2 EC50", "compound": "Cmpd 2", "dose": "EC50", "cells": 1795.0, "PC1": -3.3978, "PC2": -14.1942}, {"well": "L2", "condition": "Cmpd 3 EC90", "compound": "Cmpd 3", "dose": "EC90", "cells": 1212.0, "PC1": 5.7134, "PC2": 3.8321}, {"well": "L3", "condition": "Cmpd 3 EC90", "compound": "Cmpd 3", "dose": "EC90", "cells": 893.0, "PC1": 7.824, "PC2": 4.7308}, {"well": "L4", "condition": "Cmpd 3 EC90", "compound": "Cmpd 3", "dose": "EC90", "cells": 1240.0, "PC1": 3.7386, "PC2": 2.2653}, {"well": "L5", "condition": "Cmpd 3 EC90", "compound": "Cmpd 3", "dose": "EC90", "cells": 464.0, "PC1": 12.0883, "PC2": 6.6536}, {"well": "M2", "condition": "Cmpd 3 EC50", "compound": "Cmpd 3", "dose": "EC50", "cells": 1479.0, "PC1": 10.5007, "PC2": 7.3617}, {"well": "M3", "condition": "Cmpd 3 EC50", "compound": "Cmpd 3", "dose": "EC50", "cells": 1285.0, "PC1": 11.6627, "PC2": 6.2604}, {"well": "M4", "condition": "Cmpd 3 EC50", "compound": "Cmpd 3", "dose": "EC50", "cells": 1246.0, "PC1": 10.3662, "PC2": 5.0337}, {"well": "M5", "condition": "Cmpd 3 EC50", "compound": "Cmpd 3", "dose": "EC50", "cells": 1553.0, "PC1": 7.5857, "PC2": 2.7548}, {"well": "N2", "condition": "Cmpd 3 EC20", "compound": "Cmpd 3", "dose": "EC20", "cells": 2745.0, "PC1": -3.5042, "PC2": 4.8356}, {"well": "N3", "condition": "Cmpd 3 EC20", "compound": "Cmpd 3", "dose": "EC20", "cells": 2710.0, "PC1": -7.2899, "PC2": 2.2498}, {"well": "N4", "condition": "Cmpd 3 EC20", "compound": "Cmpd 3", "dose": "EC20", "cells": 2493.0, "PC1": -3.0668, "PC2": 2.8773}, {"well": "N5", "condition": "Cmpd 3 EC20", "compound": "Cmpd 3", "dose": "EC20", "cells": 3437.0, "PC1": -12.3147, "PC2": 0.3711}, {"well": "O2", "condition": "Cmpd 2 EC20", "compound": "Cmpd 2", "dose": "EC20", "cells": 2463.0, "PC1": 0.7401, "PC2": 4.2878}, {"well": "O3", "condition": "Cmpd 2 EC20", "compound": "Cmpd 2", "dose": "EC20", "cells": 2359.0, "PC1": 4.1571, "PC2": 5.246}, {"well": "O4", "condition": "Cmpd 2 EC20", "compound": "Cmpd 2", "dose": "EC20", "cells": 1376.0, "PC1": 10.1221, "PC2": 7.9402}, {"well": "O5", "condition": "Cmpd 2 EC20", "compound": "Cmpd 2", "dose": "EC20", "cells": 1913.0, "PC1": 2.3849, "PC2": 3.0623}], "ev": [0.3779, 0.1606], "disc": {"loro": [0.75, 0.2472], "lodo": [0.1458, 0.2043], "loco": [0.5208, 0.3347]}, "bonus": {"cellarea": [101.332, 103.909, 116.023], "nucarea": [100.566, 102.347, 108.429], "nucint": [99.846, 100.05, 91.526], "org4": [97.437, 107.556, 122.187], "count": [95.265, 98.359, 85.613], "dna": [100.42063, 102.41971, 99.25167]}, "sim": {"order": ["Piperine EC20", "Piperine EC50", "Piperine EC90", "Cmpd 1 EC20", "Cmpd 1 EC50", "Cmpd 1 EC90", "Cmpd 2 EC20", "Cmpd 2 EC50", "Cmpd 2 EC90", "Cmpd 3 EC20", "Cmpd 3 EC50", "Cmpd 3 EC90"], "m": [[1.0, 0.4595, 0.3715, 0.3287, 0.3582, 0.2408, 0.2663, 0.2682, 0.0957, 0.5352, 0.1973, 0.1264], [0.4595, 1.0, 0.9043, 0.4531, 0.9104, 0.7858, 0.9255, 0.6952, 0.7029, 0.8806, 0.9184, 0.7458], [0.3715, 0.9043, 1.0, 0.4294, 0.8906, 0.6268, 0.8834, 0.5118, 0.6306, 0.7928, 0.8828, 0.8253], [0.3287, 0.4531, 0.4294, 1.0, 0.5234, 0.2388, 0.6271, 0.2659, 0.1644, 0.6316, 0.4723, 0.5868], [0.3582, 0.9104, 0.8906, 0.5234, 1.0, 0.6309, 0.8952, 0.555, 0.5362, 0.8476, 0.8346, 0.7496], [0.2408, 0.7858, 0.6268, 0.2388, 0.6309, 1.0, 0.7194, 0.96, 0.8357, 0.656, 0.7421, 0.5811], [0.2663, 0.9255, 0.8834, 0.6271, 0.8952, 0.7194, 1.0, 0.6402, 0.6794, 0.8766, 0.9572, 0.8728], [0.2682, 0.6952, 0.5118, 0.2659, 0.555, 0.96, 0.6402, 1.0, 0.7377, 0.6223, 0.6442, 0.5165], [0.0957, 0.7029, 0.6306, 0.1644, 0.5362, 0.8357, 0.6794, 0.7377, 1.0, 0.5388, 0.778, 0.6342], [0.5352, 0.8806, 0.7928, 0.6316, 0.8476, 0.656, 0.8766, 0.6223, 0.5388, 1.0, 0.8064, 0.6761], [0.1973, 0.9184, 0.8828, 0.4723, 0.8346, 0.7421, 0.9572, 0.6442, 0.778, 0.8064, 1.0, 0.8552], [0.1264, 0.7458, 0.8253, 0.5868, 0.7496, 0.5811, 0.8728, 0.5165, 0.6342, 0.6761, 0.8552, 1.0]], "means": {"comp": 0.62695, "dose": 0.6642777777777777, "other": 0.6125611111111111}}, "lincs": {"B": 1.712, "A": 10.847, "C": 0.486, "D": 12.272, "E": -0.983}, "xz": -0.34005};
+const NS='http://www.w3.org/2000/svg';
+const NAVY='#222',GREY='#6B7280',LIGHT='#E5E7EB';
+const CH={wv1:'#0072B2',wv2:'#009E73',wv3:'#E69F00',wv4:'#CC79A7',wv5:'#56B4E9'};
+const CHN={wv1:'wv1 ДНК (ядро)',wv2:'wv2 ER',wv3:'wv3 РНК',wv4:'wv4 мембрана і каркас',wv5:'wv5 мітохондрії'};
+const COMP={'DMSO':'#6B7280','Piperine':'#E69F00','Cmpd 1':'#0072B2','Cmpd 2':'#CC79A7','Cmpd 3':'#009E73'};
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const K=REDUCE?0.02:1.3;
+const runs={};
+const fmt=(x,d=1)=>x.toFixed(d).replace('.',',');
+function S(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a||{})e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function T(p,x,y,s,o){o=o||{};const e=S('text',{x,y,'font-size':o.size||16,'font-weight':o.weight||400,fill:o.fill||NAVY,'text-anchor':o.anchor||'start','font-family':"'Source Sans 3',system-ui,sans-serif"},p);if(o.op!==undefined)e.style.opacity=o.op;if(o.halo){e.setAttribute('stroke','#fff');e.setAttribute('stroke-width','4');e.setAttribute('paint-order','stroke')}e.textContent=s;return e}
+function sleep(ms,id,sc){return new Promise((res,rej)=>setTimeout(()=>runs[sc]===id?res():rej('cancel'),ms*K))}
+function tween(ms,f,id,sc){return new Promise((res,rej)=>{const t0=performance.now(),d=ms*K;(function step(now){if(runs[sc]!==id)return rej('cancel');let t=d<=0?1:Math.min(1,(now-t0)/d);const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;f(e);t<1?requestAnimationFrame(step):res()})(t0)})}
+const fade=(e,o,ms)=>{e.style.transition='opacity '+((ms||500)*K)+'ms';e.style.opacity=o};
+function frameHead(svg,tag,title,sub){
+  S('rect',{x:0,y:0,width:1280,height:720,fill:'#fff'},svg);
+  const l=T(svg,60,48,tag.toUpperCase(),{size:13,weight:600,fill:GREY});l.setAttribute('letter-spacing','1.5');
+  T(svg,60,86,title,{size:29,weight:600});
+  T(svg,60,110,sub,{size:15,fill:GREY});
+  S('line',{x1:60,y1:124,x2:1220,y2:124,stroke:'#D1D5DB'},svg);
+}
+function foot(svg,s){s.split('\n').forEach((l,i)=>T(svg,60,682+i*16,l,{size:12,fill:GREY}))}
+
+/* ---------- scene 1: warm-up ---------- */
+const sc1={build(svg){
+  svg.innerHTML='';
+  frameHead(svg,'Warm-up  ·  1 / 5','З 238 ознак лишається 106, і 8 з 12 умов дають відтворюваний сигнал','Відбір ознак за трьома правилами завдання, потім перевірка, чи схожі між собою чотири повтори кожної умови');
+  const dots=D.feat.map((f,i)=>{const c=S('circle',{cx:78+(i%17)*30,cy:168+Math.floor(i/17)*28,r:10,fill:CH[f.ch]},svg);c.style.transition='opacity .6s, fill .4s';return c});
+  let lx=60;Object.keys(CH).forEach(k=>{S('circle',{cx:lx+6,cy:578,r:6,fill:CH[k]},svg);T(svg,lx+18,583,CHN[k],{size:12,fill:GREY});lx+=CHN[k].length*6.6+38});
+  const num=T(svg,690,340,'238',{size:72,weight:600,anchor:'middle'});
+  T(svg,690,372,'ознак',{size:18,fill:GREY,anchor:'middle'});
+  const cap=T(svg,60,630,'',{size:19,weight:500});
+  foot(svg,'Дані: results/warmup_feature_selection.csv, warmup_conditions.csv. Кожна точка зліва це одна ознака, колір це канал.');
+  const SN=['1  Кількість клітин (слайд 2)','2  Відбір ознак','3  z-score відносно DMSO','4  Профіль умови','5  Сила ефекту (слайд 2)','6  Відтворюваність'];
+  const steps=SN.map((n,i)=>{const t=T(svg,60+i*194,656,n,{size:13,fill:'#9CA3AF'});const b=S('rect',{x:60+i*194,y:661,width:180,height:3,fill:'#222',opacity:0},svg);return{t,b}});
+  this.o={svg,dots,num,cap,steps};
+},
+async play(id){
+  const sc='s1',{svg,dots,num,cap,steps}=this.o,sl=ms=>sleep(ms,id,sc),tw=(ms,f)=>tween(ms,f,id,sc);
+  const act=l=>steps.forEach((o,i)=>{const on=l.includes(i);o.t.setAttribute('fill',on?'#222':'#9CA3AF');o.t.setAttribute('font-weight',on?700:400);o.b.setAttribute('opacity',on?1:0)});
+  const setCap=s=>{cap.textContent=s;cap.style.opacity=0;fade(cap,1,300)};
+  setCap('Старт: 238 числових ознак на кожну лунку (вивід IN Carta)');await sl(1500);
+  setCap('Крок 2а: однакові в усіх лунках. Прибрано 0');act([1]);await sl(1600);
+  setCap('Крок 2б: майже не змінюються в контролі DMSO (CV менше 0,1 %). Прибрано 5');
+  const cv=dots.filter((_,i)=>D.feat[i].st==='cv');cv.forEach(c=>c.setAttribute('fill','#D55E00'));await sl(700);
+  cv.forEach(c=>{c.setAttribute('fill','#D1D5DB');c.style.opacity=.7});await tw(900,e=>num.textContent=Math.round(238-5*e));await sl(1200);
+  setCap('Крок 2в: майже дублюють іншу ознаку (|r| більше 0,95). Прибрано 127');
+  const co=dots.filter((_,i)=>D.feat[i].st==='corr');co.forEach(c=>c.setAttribute('fill','#D55E00'));await sl(500);
+  await tw(2600,e=>{const k=Math.floor(e*co.length);co.forEach((c,i)=>{if(i<k){c.setAttribute('fill','#D1D5DB');c.style.opacity=.7}});num.textContent=Math.round(233-127*e)});
+  num.textContent='106';await sl(600);
+  setCap('Лишилось 106 ознак. Далі: z-score відносно DMSO, медіана 4 повторів, профіль умови');act([2,3]);
+  const kept=dots.filter((_,i)=>D.feat[i].st==='kept');
+  await tw(800,e=>kept.forEach(c=>c.setAttribute('r',10+3*Math.sin(e*Math.PI))));await sl(900);
+  // right panel
+  const g=S('g',{},svg);g.style.opacity=0;
+  T(g,820,152,'Відтворюваність: чи схожі 4 повтори умови',{size:17,weight:700});
+  T(g,820,172,'медіана попарних кореляцій 4 повторів, поріг 0,8',{size:13,fill:GREY});
+  const order=['Piperine','Cmpd 1','Cmpd 2','Cmpd 3'],dz=['EC20','EC50','EC90'];
+  const rows=[];order.forEach(c=>dz.forEach(d=>rows.push(D.cond.find(r=>r.compound===c&&r.dose===d))));
+  const x0=950,sc_=275,y0=200;
+  rows.forEach((r,i)=>{T(g,x0-10,y0+i*31+15,r.condition,{size:14,anchor:'end',fill:NAVY})});
+  S('line',{x1:x0,y1:y0-6,x2:x0,y2:y0+12*31,stroke:GREY},g);
+  const tx=x0+0.8*sc_;S('line',{x1:tx,y1:y0-8,x2:tx,y2:y0+12*31,stroke:'#D55E00','stroke-dasharray':'5 4'},g);
+  T(g,tx,y0-12,'0,8',{size:12,anchor:'middle',fill:'#D55E00',weight:600});
+  const bars=rows.map((r,i)=>{const ok=r.reproducibility>=0.8;const b=S('rect',{x:x0,y:y0+i*31+2,width:0,height:22,rx:0,fill:ok?'#374151':'#D1D5DB'},g);const v=T(g,x0+6,y0+i*31+18,'',{size:13,fill:ok?NAVY:GREY,weight:600});return{b,v,r,ok}});
+  fade(g,1,500);act([5]);await sl(700);
+  for(const o of bars){await tw(260,e=>{const w=sc_*o.r.reproducibility*e;o.b.setAttribute('width',Math.max(0,w));o.v.setAttribute('x',x0+Math.max(0,w)+6);o.v.textContent=fmt(o.r.reproducibility*e,2)})}
+  const hi=bars.find(o=>o.r.condition==='Cmpd 3 EC50');hi.v.textContent=fmt(hi.r.reproducibility,3)+' на межі';
+  setCap('Результат: 8 з 12 умов відтворювані. Усі EC20 ні, і це очікувано для слабкої дози');act([0,1,2,3,4,5]);
+  T(g,820,y0+12*31+30,'Темні стовпчики: сигнал є. Сірі: немає відтворюваного сигналу.',{size:12,fill:GREY});
+}};
+
+/* ---------- scene 2: plate ---------- */
+const LET='ABCDEFGHIJKLMNOP';
+const sc2={build(svg){
+  svg.innerHTML='';
+  frameHead(svg,'Основне завдання  ·  2 / 5','52 лунки: 4 сполуки у 3 дозах і контроль DMSO, по 4 повтори','Колір лунки це кількість клітин у відсотках від DMSO. Що темніше, то більше клітин вижило. Показано колонки 1-6 планшета 384 (решта лунок порожні)');
+  const stepP=29,x0=100,y0=160,NC=6;
+  for(let r=0;r<16;r++){T(svg,x0-26,y0+r*stepP+4,LET[r],{size:12,fill:GREY,anchor:'middle'});for(let c=0;c<NC;c++){S('circle',{cx:x0+c*stepP,cy:y0+r*stepP,r:11.5,fill:'#fff',stroke:'#E5E7EB'},svg)}}
+  for(let c=0;c<NC;c++)T(svg,x0+c*stepP,y0-18,String(c+1),{size:11,fill:GREY,anchor:'middle'});
+  const dm=D.wells.filter(w=>w.compound==='DMSO');const dmean=dm.reduce((a,w)=>a+w.cells,0)/dm.length;
+  const col=p=>{const t=Math.max(0,Math.min(1,p/100));const a=[219,234,254],b=[30,58,138];return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')'};
+  const wells=D.wells.map(w=>{let l=w.well[0];if(l==='O')l='K';const r=LET.indexOf(l),c=parseInt(w.well.slice(1))-1;const e=S('circle',{cx:x0+c*stepP,cy:y0+r*stepP,r:0,fill:col(100*w.cells/dmean),stroke:'#fff','stroke-width':1.5},svg);return{w,e,r,c}});
+  const rowsInfo={};wells.forEach(o=>{(rowsInfo[o.w.condition]=rowsInfo[o.w.condition]||{r:o.r,c:o.c})});
+  const lab={};Object.keys(rowsInfo).forEach(k=>{const ri=rowsInfo[k];const cr=D.cond.find(r=>r.condition===k);const txt=k==='DMSO'?'DMSO (контроль)':k+' · '+Math.round(cr.pct_dmso)+' %';lab[k]=T(svg,x0+NC*stepP-6,y0+ri.r*stepP+5,txt,{size:14,weight:500,op:0})});
+  const gd=S('defs',{},svg),lg=S('linearGradient',{id:'lg2'},gd);S('stop',{offset:0,'stop-color':col(0)},lg);S('stop',{offset:1,'stop-color':col(100)},lg);
+  S('rect',{x:80,y:628,width:200,height:10,fill:'url(#lg2)',stroke:LIGHT},svg);T(svg,80,652,'0 %',{size:11,fill:GREY});T(svg,280,652,'100 % клітин',{size:11,fill:GREY,anchor:'end'});
+  // charts
+  const lgx=540;['Piperine','Cmpd 1','Cmpd 2','Cmpd 3'].forEach((c,i)=>{S('circle',{cx:lgx+i*120+6,cy:152,r:6,fill:COMP[c]},svg);T(svg,lgx+i*120+18,157,c,{size:14})});
+  const mk=(y,h,title,ymax,vk,dashY)=>{
+    const X=[660,880,1100];T(svg,540,y-12,title,{size:16,weight:600});
+    for(let i=0;i<=4;i++){const yy=y+h-h*i/4;S('line',{x1:600,y1:yy,x2:1170,y2:yy,stroke:'#EEF0F3'},svg);T(svg,592,yy+4,fmt(ymax*i/4,0),{size:11,fill:GREY,anchor:'end'})}
+    ['EC20','EC50','EC90'].forEach((d,i)=>T(svg,X[i],y+h+18,d,{size:12,fill:GREY,anchor:'middle'}));
+    if(dashY!==undefined){const yy=y+h-h*dashY/ymax;S('line',{x1:600,y1:yy,x2:1170,y2:yy,stroke:GREY,'stroke-dasharray':'4 4'},svg);T(svg,1174,yy+4,'DMSO',{size:11,fill:GREY})}
+    const pts={};['Piperine','Cmpd 1','Cmpd 2','Cmpd 3'].forEach(c=>{pts[c]=['EC20','EC50','EC90'].map((d,i)=>{const r=D.cond.find(q=>q.compound===c&&q.dose===d);return{x:X[i],y:y+h-h*r[vk]/ymax,v:r[vk]}})});
+    return pts};
+  const c1=mk(205,165,'Клітин, % від DMSO',120,'pct_dmso',100),c2=mk(455,140,'Сила ефекту (RMS z)',20,'effect_strength');
+  const lines=[];
+  [c1,c2].forEach(ch=>Object.keys(ch).forEach(c=>{const p=ch[c];const segs=[];for(let i=0;i<2;i++){const l=S('line',{x1:p[i].x,y1:p[i].y,x2:p[i+1].x,y2:p[i+1].y,stroke:COMP[c],'stroke-width':3},svg);l.style.opacity=0;segs.push(l)}const dots=p.map(q=>{const d=S('circle',{cx:q.x,cy:q.y,r:6,fill:COMP[c],stroke:'#fff','stroke-width':1.5},svg);d.style.opacity=0;return d});lines.push({segs,dots})}));
+  const cap=T(svg,340,650,'',{size:18,weight:500});
+  foot(svg,'Дані: results/main_wells.csv, warmup_conditions.csv. У файлі рядок K позначено літерою O (за домовленістю з командою).');
+  this.o={svg,wells,lab,rowsInfo,lines,cap,c2};
+},
+async play(id){
+  const sc='s2',{svg,wells,lab,lines,cap,c2}=this.o,sl=ms=>sleep(ms,id,sc),tw=(ms,f)=>tween(ms,f,id,sc);
+  const setCap=s=>{cap.textContent=s;cap.style.opacity=0;fade(cap,1,300)};
+  const reveal=async(filter,k)=>{const ws=wells.filter(filter);await tw(600,e=>ws.forEach(o=>o.e.setAttribute('r',11.5*e)));[...new Set(ws.map(o=>o.w.condition))].forEach(c=>fade(lab[c],1,400));if(k!==undefined){lines.forEach(l=>{if(k>0)fade(l.segs[k-1],1,500);fade(l.dots[k],1,500)})}};
+  setCap('Контроль: 4 лунки DMSO, розчинник без сполуки');await reveal(o=>o.w.compound==='DMSO');await sl(1400);
+  setCap('Слабка доза EC20: клітин майже стільки ж, профіль ще слабкий');await reveal(o=>o.w.dose==='EC20',0);await sl(2000);
+  setCap('Середня доза EC50: клітин вже помітно менше');await reveal(o=>o.w.dose==='EC50',1);await sl(2000);
+  setCap('Найсильніша доза EC90: Cmpd 2 лишає лише 13 % клітин');await reveal(o=>o.w.dose==='EC90',2);await sl(900);
+  const p=c2['Cmpd 3'][2];const ring=S('circle',{cx:p.x,cy:p.y,r:12,fill:'none',stroke:COMP['Cmpd 3'],'stroke-width':2},svg);ring.style.opacity=0;fade(ring,1,500);
+  const t=T(svg,1170,p.y+44,'Cmpd 3: EC90 слабший за EC50 (немонотонно)',{size:13,weight:600,fill:COMP['Cmpd 3'],anchor:'end'});
+  setCap('Кількість клітин падає з дозою, а сила ефекту у Cmpd 3 при EC90 нижча, ніж при EC50');
+}};
+
+/* ---------- scene 3: similarity matrix + discrimination ---------- */
+const sc3={build(svg){
+  svg.innerHTML='';
+  frameHead(svg,'Основне завдання  ·  3 / 5','Профілі однієї сполуки в різних дозах не схожіші, ніж профілі різних сполук','Кореляція профілів умов (106 ознак). Чорна рамка обводить одну сполуку в трьох дозах');
+  const order=D.sim.order,M=D.sim.m,gx=190,gy=200,st=44,sy=33;
+  const col=p=>{const t=Math.max(0,Math.min(1,p));const a=[236,242,250],b=[30,58,138];return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')'};
+  ['Piperine','Cmpd 1','Cmpd 2','Cmpd 3'].forEach((c,k)=>{T(svg,gx+(k*3+1)*st,160,c,{size:14,weight:600,anchor:'middle'});['20','50','90'].forEach((d,i)=>T(svg,gx+(k*3+i)*st,182,d,{size:11,fill:GREY,anchor:'middle'}))});
+  order.forEach((o,r)=>T(svg,gx-26,gy+r*sy+4,o,{size:12.5,anchor:'end'}));
+  const rowsG=order.map((o,r)=>{const g=S('g',{},svg);g.style.opacity=0;order.forEach((p,c)=>{const v=M[r][c];S('circle',{cx:gx+c*st,cy:gy+r*sy,r:14,fill:col(v)},g);T(g,gx+c*st,gy+r*sy+4,String(Math.round(v*100)),{size:10.5,weight:600,anchor:'middle',fill:v>.55?'#fff':'#374151'})});return g});
+  const boxes=[0,1,2,3].map(k=>{const b=S('rect',{x:gx+k*3*st-20,y:gy+k*3*sy-17,width:2*st+40,height:2*sy+34,fill:'none',stroke:'#222','stroke-width':1.6},svg);b.style.opacity=0;return b});
+  const m=D.sim.means;
+  const note=T(svg,60,622,'',{size:15,weight:600});const note2=T(svg,60,644,'',{size:13,fill:GREY});
+  note.textContent='Середня схожість пар: та сама сполука, інша доза '+fmt(m.comp,2)+' · та сама доза, інша сполука '+fmt(m.dose,2)+' · різні і сполука, і доза '+fmt(m.other,2);note.style.opacity=0;
+  note2.textContent='Ймовірна причина (гіпотеза): у сильних дозах усі сполуки вбивають клітини, і профіль відображає це спільне пошкодження. Число в кружку: кореляція × 100.';note2.style.opacity=0;
+  // right panel
+  const g=S('g',{},svg);g.style.opacity=0;
+  T(g,800,160,'Чи можна розрізнити сполуки за профілем?',{size:17,weight:600});
+  T(g,800,180,'точність вгадування, 48 лунок із сполукою',{size:13,fill:GREY});
+  const items=[
+   {y:230,lab:['Решта повторів тієї ж умови в навчанні','здебільшого впізнавання рядка планшета: повтори лежать в одному рядку'],v:D.disc.loro,col:'#9CA3AF'},
+   {y:340,lab:['Цілу дозу прибрано з навчання','профіль не переноситься на іншу дозу'],v:D.disc.lodo,col:'#374151'},
+   {y:450,lab:['Цілу сполуку прибрано з навчання','зате рівень дози (3 класи) впізнається'],v:D.disc.loco,col:'#009E73'}];
+  const W=330,bars=items.map(it=>{T(g,800,it.y,it.lab[0],{size:14.5,weight:600});T(g,800,it.y+18,it.lab[1],{size:12.5,fill:GREY});
+    S('rect',{x:800,y:it.y+30,width:W,height:20,fill:'#F3F4F6'},g);const b=S('rect',{x:800,y:it.y+30,width:0,height:20,fill:it.col},g);
+    S('rect',{x:800,y:it.y+55,width:W*it.v[1],height:6,fill:'#D1D5DB'},g);T(g,800+W*it.v[1]+8,it.y+62,'випадково '+Math.round(it.v[1]*100)+' %',{size:12,fill:GREY});
+    const v=T(g,800+W+10,it.y+46,'',{size:18,weight:700});return{b,v,it}});
+  foot(svg,'Дані: results/main_profile_similarity_pearson_z.csv, main_discrimination.csv (LORO, LODO, LOCO; тест перестановок).');
+  this.o={rowsG,boxes,note,note2,g,bars,W};
+},
+async play(id){
+  const sc='s3',{rowsG,boxes,note,note2,g,bars,W}=this.o,sl=ms=>sleep(ms,id,sc),tw=(ms,f)=>tween(ms,f,id,sc);
+  await sl(400);
+  for(const r of rowsG){fade(r,1,350);await sl(220)}
+  await sl(600);for(const b of boxes){fade(b,1,350);await sl(300)}
+  await sl(500);fade(note,1,500);await sl(500);fade(note2,1,500);await sl(1500);
+  fade(g,1,500);await sl(500);
+  for(const b of bars){await tw(900,e=>{b.b.setAttribute('width',W*b.it.v[0]*e);b.v.textContent=Math.round(b.it.v[0]*100*e)+' %'});await sl(300)}
+}};
+
+/* ---------- scene 4: bonus ---------- */
+const wrap=(p,x,y,str,n,o)=>{const w=str.split(' ');let l='',k=0;const out=[];w.forEach(t=>{if((l+' '+t).trim().length>n){out.push(l);l=t}else l=(l+' '+t).trim()});out.push(l);return out.map((q,i)=>T(p,x,y+i*(o.size+5),q,o))};
+const sc4={build(svg){
+  svg.innerHTML='';
+  frameHead(svg,'Бонус  ·  4 / 5','Сполука X збільшує клітину й ядро, але кількість ДНК не зростає','Ліворуч зміни X у трьох концентраціях, праворуч порівняння з відомими класами механізму (референс LINCS)');
+  const B=D.bonus,shades=['#A9CCE3','#4F9BCB','#0072B2'];
+  T(svg,60,160,'Сполука X: відхилення від DMSO, %',{size:17,weight:600});
+  ['EC20','EC50','EC80'].forEach((d,i)=>{S('rect',{x:60+i*80,y:172,width:12,height:12,fill:shades[i]},svg);T(svg,78+i*80,183,d,{size:13})});
+  const feats=[['Площа клітини','cellarea'],['Площа ядра','nucarea'],['Яскравість ДНК ядра','nucint'],['Органел на клітину (wv4)','org4'],['Кількість клітин','count'],['Загальна ДНК ядра','dna']];
+  const zx=420,k=7,y0=215,stp=60;
+  S('line',{x1:zx,y1:y0-8,x2:zx,y2:y0+6*stp-14,stroke:'#6B7280'},svg);
+  [-20,-10,10,20].forEach(v=>{T(svg,zx+v*k,y0+6*stp+2,(v>0?'+':'−')+Math.abs(v),{size:11,fill:GREY,anchor:'middle'})});T(svg,zx,y0+6*stp+2,'0',{size:11,fill:GREY,anchor:'middle'});
+  const lb=[];
+  feats.forEach(([l,key],r)=>{T(svg,60,y0+r*stp+22,l,{size:15});[0,1,2].forEach(d=>{const v=B[key][d]-100;const y=y0+r*stp+d*13;const rc=S('rect',{x:v>=0?zx:zx,y,width:0,height:10,fill:shades[d]},svg);const t=T(svg,zx,y+9,'',{size:11,fill:'#374151',weight:d===2?700:400});lb.push({rc,t,v,d})})});
+  // right
+  const rx=870,rk=22;
+  T(svg,700,160,'Загальна ДНК ядра, z відносно DMSO',{size:17,weight:600});
+  T(svg,700,180,'референс LINCS (клітини A549) і сполука X',{size:13,fill:GREY});
+  const L=D.lincs;
+  const rr=[['A','антимітотичні',L.A],['B','інгібітори HDAC',L.B],['C','топоізомерази',L.C],['D','інгібітори Aurora',L.D],['E','mTOR',L.E],['X','наші дані',D.xz]];
+  S('line',{x1:rx,y1:200,x2:rx,y2:200+6*30,stroke:'#6B7280'},svg);
+  const rb=rr.map(([c,n,v],i)=>{const y=206+i*30;T(svg,rx-34,y+14,c+'  '+n,{size:14,anchor:'end',weight:c==='X'?700:400});const b=S('rect',{x:rx,y,width:0,height:18,fill:c==='X'?'#0072B2':'#9CA3AF'},svg);const t=T(svg,rx,y+14,'',{size:13,weight:600});return{c,v,b,t,y}});
+  const lines=[];
+  const v1=wrap(svg,704,440,'A, D виключено: у референсі загальна ДНК росте (+10,8 і +12,3 z), у X ні ('+fmt(D.xz,1)+' z).',64,{size:15,op:0});
+  const v2=wrap(svg,704,492,'E малоймовірно: у референсі клітина й ядро майже не ростуть (+1,3 і +1,2 z), у X вони більші на 16 % і 8 %.',64,{size:15,op:0});
+  const v3=wrap(svg,704,562,'B і C лишаються, за 19 ознаками їх не розділити. B первинна гіпотеза (узгоджується з розпушенням хроматину, клітин 86 %), C головна альтернатива. Вирішить маркер γH2AX або ацетилювання гістонів.',64,{size:15,op:0});
+  [[v1,'#D55E00',440],[v2,'#E8C07D',492],[v3,'#009E73',562]].forEach(([arr,c,y])=>{const q=S('rect',{x:688,y:y-12,width:5,height:arr.length*20-4,fill:c},svg);q.style.opacity=0;arr.q=q});
+  foot(svg,'Дані: results/bonus_profile_X.csv, bonus_profile_derived.csv, bonus_lincs_class_reference.csv. X: площа ядра × середня яскравість; LINCS: інтегрована яскравість.\nОбмеження: 19 ознак, по 3 лунки на дозу, без текстур; LINCS це інші клітини, порівнюємо лише напрямок змін.');
+  this.o={lb,zx,k,rb,rx,rk,v1,v2,v3};
+},
+async play(id){
+  const sc='s4',{lb,zx,k,rb,rx,rk,v1,v2,v3}=this.o,sl=ms=>sleep(ms,id,sc),tw=(ms,f)=>tween(ms,f,id,sc);
+  await sl(500);
+  for(const d of [0,1,2]){const q=lb.filter(o=>o.d===d);
+    await tw(800,e=>q.forEach(o=>{const w=Math.abs(o.v)*k*e;o.rc.setAttribute('width',w);o.rc.setAttribute('x',o.v>=0?zx:zx-w);const sg=o.v>=0?'+':'−';o.t.textContent=sg+fmt(Math.abs(o.v)*e,Math.abs(o.v)<10?1:0)+' %';o.t.setAttribute('x',o.v>=0?zx+w+5:zx-w-5);o.t.setAttribute('text-anchor',o.v>=0?'start':'end')}));await sl(600)}
+  await sl(900);
+  await tw(1400,e=>rb.forEach(o=>{const w=Math.abs(o.v)*rk*e;o.b.setAttribute('width',w);o.b.setAttribute('x',o.v>=0?rx:rx-w);o.t.setAttribute('x',o.v>=0?rx+w+6:rx+6);o.t.setAttribute('text-anchor','start');o.t.textContent=(o.v>=0?'+':'−')+fmt(Math.abs(o.v)*e,1)}));
+  await sl(1100);
+  const col=(o,c)=>{o.b.style.transition='fill .5s';o.b.setAttribute('fill',c)};
+  v1.forEach(t=>fade(t,1,500));fade(v1.q,1,500);['A','D'].forEach(c=>col(rb.find(o=>o.c===c),'#D55E00'));await sl(2200);
+  v2.forEach(t=>fade(t,1,500));fade(v2.q,1,500);col(rb.find(o=>o.c==='E'),'#E8C07D');await sl(2200);
+  v3.forEach(t=>fade(t,1,500));fade(v3.q,1,500);['B','C'].forEach(c=>col(rb.find(o=>o.c===c),'#009E73'));
+}};
+
+/* ---------- scene 5: conclusions ---------- */
+const sc5={build(svg){
+  svg.innerHTML='';
+  frameHead(svg,'Висновки  ·  5 / 5','Що ми можемо стверджувати, а що ні','Відповіді на питання завдання й наскільки ми в них впевнені');
+  const H=(x,t)=>{const e=T(svg,x,152,t,{size:13,weight:600,fill:GREY});e.setAttribute('letter-spacing','1')};
+  H(60,'ПИТАННЯ');H(330,'ЩО МИ ОТРИМАЛИ');H(980,'ВПЕВНЕНІСТЬ');
+  const rows=[
+   ['Warm-up: чи є сигнал від сполук?','8 з 12 умов мають відтворюваний сигнал (поріг 0,8). Усі EC20 ні, це очікувано. Cmpd 3 EC50 проходить на межі, 0,805.','Впевнено','#009E73','за порогом із завдання'],
+   ['Як ефект залежить від дози?','Клітин лишається менше з дозою в усіх сполук. Сила ефекту росте, окрім Cmpd 3: там EC90 слабший за EC50.','Впевнено','#009E73','причина немонотонності Cmpd 3 це гіпотеза'],
+   ['Чи можна розрізнити сполуки?','Надійно ні. Профіль однієї дози не передбачає іншу (15 % при 20 % випадково), різні сполуки схожі між собою.','Негативний результат','#D55E00','75 % це впізнавання рядка планшета'],
+   ['Сполука X: який клас механізму?','A і D виключено, E малоймовірно. B (інгібітори HDAC) первинна гіпотеза, C (топоізомерази) головна альтернатива.','Не розв\'язано','#B8860B','19 ознак, по 3 лунки на дозу'],
+   ['Обмеження експерименту','Кожна умова в одному рядку планшета, DMSO лише в рядку B. Для X лише 3 лунки на дозу. Еталонні профілі LINCS виміряно на інших клітинах (A549).','Враховано','#6B7280','показано на слайдах 3 і 4']];
+  const R=rows.map((q,i)=>{const y=186+i*74;const g=S('g',{},svg);g.style.opacity=0;S('line',{x1:60,y1:y-12,x2:1220,y2:y-12,stroke:'#D1D5DB'},g);
+    wrap(g,60,y+12,q[0],26,{size:16,weight:600});wrap(g,330,y+12,q[1],74,{size:15});
+    S('rect',{x:980,y:y+1,width:5,height:48,fill:q[3]},g);T(g,996,y+14,q[2],{size:16,weight:700,fill:q[3]});wrap(g,996,y+34,q[4],30,{size:13,fill:GREY});return g});
+  const nx=S('g',{},svg);nx.style.opacity=0;S('line',{x1:60,y1:566,x2:1220,y2:566,stroke:'#222','stroke-width':1.5},nx);
+  T(nx,60,594,'Що зробили б далі',{size:16,weight:700});
+  wrap(nx,330,594,'1) DMSO у кількох рядках планшета, щоб відрізнити ефект сполуки від положення. 2) Для X маркер γH2AX і ацетилювання гістонів, щоб розділити B і C. 3) Більше лунок на дозу й текстурні ознаки.',100,{size:15});
+  foot(svg,'Докладніше: docs/report.md, docs/RESULTS_SUMMARY.md. Усі числа на цьому слайді взято зі слайдів 1-4.');
+  this.o={R,nx};
+},
+async play(id){
+  const sc='s5',{R,nx}=this.o,sl=ms=>sleep(ms,id,sc);
+  await sl(500);for(const g of R){fade(g,1,700);await sl(2600)}
+  await sl(600);fade(nx,1,700);
+}};
+
+const SCENES=[sc1,sc2,sc3,sc4,sc5];
+const main=document.getElementById('main');
+const figs=[];let pres=false,cur=0,playing=null;
+function stopAll(except){SCENES.forEach(x=>{if(x!==except)runs[x.name]++});}
+function startScene(sc){stopAll(sc);sc.started=true;playing=sc;const id=++runs[sc.name];sc.build.call(sc,sc.svg);
+  sc.play.call(sc,id).then(()=>{if(playing===sc){playing=null;next()}}).catch(e=>{if(e!=='cancel')console.error(e)})}
+const vis=new Set();
+function next(){if(pres||playing)return;const c=SCENES.filter(x=>vis.has(x)&&!x.started)[0];if(c)startScene(c)}
+SCENES.forEach((sc,i)=>{
+  const fig=document.createElement('figure');fig.className='slide';
+  fig.innerHTML='<div class="frame"><svg viewBox="0 0 1280 720" role="img" aria-label="Слайд '+(i+1)+'"></svg></div><div class="bar"><span>Слайд '+(i+1)+' з 5</span><button class="re" type="button">↻ Відтворити знову</button></div>';
+  main.appendChild(fig);figs.push(fig);sc.svg=fig.querySelector('svg');sc.name='s'+(i+1);runs[sc.name]=0;sc.started=false;
+  sc.go=()=>startScene(sc);
+  fig.querySelector('button').addEventListener('click',sc.go);
+  sc.build.call(sc,sc.svg);
+  new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)vis.add(sc);else{vis.delete(sc);if(!pres&&sc.started&&playing===sc){runs[sc.name]++;playing=null;sc.started=false;sc.build.call(sc,sc.svg)}}});next()},{threshold:.6}).observe(sc.svg);
+});
+const hint=document.createElement('div');hint.id='hint';hint.textContent='← → перемикають слайди · F повний екран · G усі слайди списком';document.body.appendChild(hint);
+function showSlide(i){cur=Math.max(0,Math.min(SCENES.length-1,i));figs.forEach((f,k)=>f.style.display=k===cur?'':'none');SCENES[cur].go()}
+function setPres(on){pres=on;document.body.classList.toggle('pres',on);
+  if(on){showSlide(cur)}
+  else{figs.forEach(f=>f.style.display='');stopAll();playing=null;SCENES.forEach(x=>{x.started=false;x.build.call(x,x.svg)});window.scrollTo(0,0);setTimeout(next,100)}}
+function fs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}}
+document.getElementById('presbtn').addEventListener('click',()=>setPres(true));
+addEventListener('keydown',e=>{
+  if(e.key==='f'||e.key==='F'||e.key==='а'||e.key==='А'){fs();return}
+  if(e.key==='g'||e.key==='G'||e.key==='п'||e.key==='П'){setPres(!pres);return}
+  if(!pres)return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();showSlide(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();showSlide(cur-1)}
+  else if(e.key==='Home'){showSlide(0)}else if(e.key==='End'){showSlide(SCENES.length-1)}
+  else if(e.key==='Escape'){if(!document.fullscreenElement)setPres(false)}});
+addEventListener('click',e=>{if(!pres||e.target.closest('button'))return;showSlide(cur+(e.clientX>innerWidth/2?1:-1))});
+setPres(true);
+</script>
+</body>
+</html>
