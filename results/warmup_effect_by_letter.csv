@@ -1,0 +1,13 @@
+letter,condition,effect_strength_median,effect_strength_mean,mean_abs_median_z,max_abs_median_z,top_feature
+C,Piperine EC90,12.3832,12.3655,6.8698,68.3637,Cells Intensity SD (Cyto) wv4
+D,Piperine EC50,5.2509,5.2428,3.4159,19.6263,Nuclei Grey Level Non uniformity wv1
+E,Piperine EC20,1.8834,1.9683,1.4354,6.1667,Nuclei Minor Axis wv1
+F,Cmpd 1 EC90,9.0614,9.0611,5.5249,37.347,Nuclei Grey Level Non uniformity wv1
+G,Cmpd 1 EC50,5.1375,5.0743,3.333,20.9828,Cells Intensity SD (Cyto) wv4
+H,Cmpd 1 EC20,1.3701,2.0295,1.0431,4.609,Cells Run Length Non uniformity wv4
+I,Cmpd 2 EC90,16.7652,16.9465,9.9692,86.0921,Nuclei Intensity SD wv1
+J,Cmpd 2 EC50,6.9435,6.7683,4.6054,28.206,Nuclei Grey Level Non uniformity wv1
+O,Cmpd 2 EC20,6.4791,7.852,4.309,23.1728,Cells Intensity SD (Cyto) wv4
+L,Cmpd 3 EC90,7.4116,7.978,5.3719,30.1244,Cells Intensity SD (Cyto) wv4
+M,Cmpd 3 EC50,11.4876,11.2898,7.568,40.6712,Cells Intensity SD (Cyto) wv4
+N,Cmpd 3 EC20,1.9003,1.9347,1.3288,7.3447,Nuclei Grey Level Non uniformity wv1

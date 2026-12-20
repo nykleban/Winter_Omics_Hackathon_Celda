@@ -1,0 +1,11 @@
+{
+ "n_dmso": 11,
+ "n_per_dose": 3,
+ "n_features": 19,
+ "count_like_duplicates": [
+  "Nuclei Nuclei Count wv1",
+  "Cells Cell Count wv5",
+  "Organelles 2 Cells with Org wv3"
+ ],
+ "min_possible_exact_perm_p": 0.005494505494505495
+}

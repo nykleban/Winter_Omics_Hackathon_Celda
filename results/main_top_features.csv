@@ -1,0 +1,121 @@
+condition,rank,feature,z,direction,block,class
+Piperine EC90,1,Cells Intensity SD (Cyto) wv4,68.364,up,Cells AGP,intensity_distribution
+Piperine EC90,2,Cells Cyto/Bckg Intensity wv4,48.787,up,Cells AGP,intensity
+Piperine EC90,3,Nuclei Grey Level Non uniformity wv1,-36.291,down,Nuclei DNA,texture
+Piperine EC90,4,Cells Run Length Non uniformity wv4,32.884,up,Cells AGP,texture
+Piperine EC90,5,Nuclei Intensity SD wv1,31.115,up,Nuclei DNA,intensity_distribution
+Piperine EC90,6,Organelles Total Intensity wv4,28.493,up,Organelles AGP,intensity
+Piperine EC90,7,Cells Grey Level Non uniformity wv4,-24.961,down,Cells AGP,texture
+Piperine EC90,8,Cells Cyto/Bckg Intensity wv2,24.733,up,Cells ER,intensity
+Piperine EC90,9,Nuclei Minor Axis wv1,-23.652,down,Nuclei DNA,morphology
+Piperine EC90,10,Cells Total Intensity-Bckg (Cyto) wv3,19.671,up,Cells RNA,intensity
+Piperine EC50,1,Nuclei Grey Level Non uniformity wv1,-19.626,down,Nuclei DNA,texture
+Piperine EC50,2,Cells Intensity SD (Cyto) wv4,17.657,up,Cells AGP,intensity_distribution
+Piperine EC50,3,Cells Cyto/Bckg Intensity wv2,16.388,up,Cells ER,intensity
+Piperine EC50,4,Cells Cyto/Bckg Intensity wv4,16.371,up,Cells AGP,intensity
+Piperine EC50,5,Nuclei Minor Axis wv1,-15.688,down,Nuclei DNA,morphology
+Piperine EC50,6,Nuclei Intensity SD wv1,13.462,up,Nuclei DNA,intensity_distribution
+Piperine EC50,7,Cells Grey Level Non uniformity wv4,-11.277,down,Cells AGP,texture
+Piperine EC50,8,Cells Intensity SD (Cyto) wv2,10.618,up,Cells ER,intensity_distribution
+Piperine EC50,9,Cells Run Length Non uniformity wv4,9.109,up,Cells AGP,texture
+Piperine EC50,10,Nuclei Energy wv1,8.638,up,Nuclei DNA,texture
+Piperine EC20,1,Nuclei Minor Axis wv1,-6.167,down,Nuclei DNA,morphology
+Piperine EC20,2,Cells Light Flux wv4,-5.584,down,Cells AGP,intensity
+Piperine EC20,3,Cells Major Axis wv3,-4.404,down,Cells RNA,morphology
+Piperine EC20,4,Nuclei Grey Level Non uniformity wv1,-4.254,down,Nuclei DNA,texture
+Piperine EC20,5,Cells Intensity SD (Cyto) wv4,3.902,up,Cells AGP,intensity_distribution
+Piperine EC20,6,Nuclei Light Flux wv3,-3.827,down,Nuclei RNA,intensity
+Piperine EC20,7,Nuclei Energy wv1,3.58,up,Nuclei DNA,texture
+Piperine EC20,8,Cells Total Intensity-Bckg (Cyto) wv2,-3.369,down,Cells ER,intensity
+Piperine EC20,9,Nuclei Entropy wv5,-3.13,down,Nuclei Mito,texture
+Piperine EC20,10,Organelles Area wv4,-2.993,down,Organelles AGP,morphology
+Cmpd 1 EC90,1,Nuclei Grey Level Non uniformity wv1,-37.347,down,Nuclei DNA,texture
+Cmpd 1 EC90,2,Nuclei Intensity SD wv1,35.576,up,Nuclei DNA,intensity_distribution
+Cmpd 1 EC90,3,Cells Cyto/Bckg Intensity wv2,35.321,up,Cells ER,intensity
+Cmpd 1 EC90,4,Nuclei Minor Axis wv1,-29.193,down,Nuclei DNA,morphology
+Cmpd 1 EC90,5,Cells Intensity SD (Cyto) wv2,22.087,up,Cells ER,intensity_distribution
+Cmpd 1 EC90,6,Cells Total Intensity-Bckg (Cyto) wv2,18.998,up,Cells ER,intensity
+Cmpd 1 EC90,7,Nuclei Energy wv1,17.628,up,Nuclei DNA,texture
+Cmpd 1 EC90,8,Nuclei Intensity/Global Bckg wv5,15.683,up,Nuclei Mito,background
+Cmpd 1 EC90,9,Cells Skewness wv4,-14.652,down,Cells AGP,intensity_distribution
+Cmpd 1 EC90,10,Nuclei Intensity CV wv1,14.066,up,Nuclei DNA,intensity_distribution
+Cmpd 1 EC50,1,Cells Intensity SD (Cyto) wv4,20.983,up,Cells AGP,intensity_distribution
+Cmpd 1 EC50,2,Nuclei Grey Level Non uniformity wv1,-15.693,down,Nuclei DNA,texture
+Cmpd 1 EC50,3,Cells Cyto/Bckg Intensity wv4,15.649,up,Cells AGP,intensity
+Cmpd 1 EC50,4,Cells Run Length Non uniformity wv4,15.388,up,Cells AGP,texture
+Cmpd 1 EC50,5,Cells Cyto/Bckg Intensity wv2,14.223,up,Cells ER,intensity
+Cmpd 1 EC50,6,Nuclei Minor Axis wv1,-10.834,down,Nuclei DNA,morphology
+Cmpd 1 EC50,7,Cells Energy wv4,-9.823,down,Cells AGP,texture
+Cmpd 1 EC50,8,Organelles Total Intensity wv4,9.762,up,Organelles AGP,intensity
+Cmpd 1 EC50,9,Cells Energy wv3,-8.821,down,Cells RNA,texture
+Cmpd 1 EC50,10,Cells Total Intensity-Bckg (Cyto) wv3,8.149,up,Cells RNA,intensity
+Cmpd 1 EC20,1,Cells Run Length Non uniformity wv4,4.609,up,Cells AGP,texture
+Cmpd 1 EC20,2,Cells Energy wv3,-3.773,down,Cells RNA,texture
+Cmpd 1 EC20,3,Nuclei Energy wv1,3.406,up,Nuclei DNA,texture
+Cmpd 1 EC20,4,Cells Intensity SD (Cyto) wv4,3.309,up,Cells AGP,intensity_distribution
+Cmpd 1 EC20,5,Cells Energy wv4,-3.228,down,Cells AGP,texture
+Cmpd 1 EC20,6,Nuclei cg Y wv1,2.92,up,Nuclei DNA,position
+Cmpd 1 EC20,7,Nuclei Displacement wv1,-2.627,down,Nuclei DNA,morphology
+Cmpd 1 EC20,8,Organelles Area wv4,2.62,up,Organelles AGP,morphology
+Cmpd 1 EC20,9,Cells Max Intensity wv3,2.428,up,Cells RNA,intensity
+Cmpd 1 EC20,10,Cells Kurtosis wv4,-2.377,down,Cells AGP,intensity_distribution
+Cmpd 2 EC90,1,Nuclei Intensity SD wv1,86.092,up,Nuclei DNA,intensity_distribution
+Cmpd 2 EC90,2,Nuclei Grey Level Non uniformity wv1,-57.217,down,Nuclei DNA,texture
+Cmpd 2 EC90,3,Nuclei Intensity/Global Bckg wv5,55.867,up,Nuclei Mito,background
+Cmpd 2 EC90,4,Cells Intensity SD (Cyto) wv2,41.133,up,Cells ER,intensity_distribution
+Cmpd 2 EC90,5,Cells Cyto/Bckg Intensity wv2,37.571,up,Cells ER,intensity
+Cmpd 2 EC90,6,Nuclei Total Intensity-Bckg wv1,35.035,up,Nuclei DNA,intensity
+Cmpd 2 EC90,7,Cells Light Flux wv4,31.331,up,Cells AGP,intensity
+Cmpd 2 EC90,8,Cells High Grey Level Run Emphasis wv5,29.705,up,Cells Mito,texture
+Cmpd 2 EC90,9,Nuclei Minor Axis wv1,-29.556,down,Nuclei DNA,morphology
+Cmpd 2 EC90,10,Cells Grey Level Non uniformity wv4,-28.56,down,Cells AGP,texture
+Cmpd 2 EC50,1,Nuclei Grey Level Non uniformity wv1,-28.206,down,Nuclei DNA,texture
+Cmpd 2 EC50,2,Nuclei Minor Axis wv1,-24.484,down,Nuclei DNA,morphology
+Cmpd 2 EC50,3,Nuclei Intensity SD wv1,22.581,up,Nuclei DNA,intensity_distribution
+Cmpd 2 EC50,4,Cells Cyto/Bckg Intensity wv2,21.934,up,Cells ER,intensity
+Cmpd 2 EC50,5,Nuclei Energy wv1,16.105,up,Nuclei DNA,texture
+Cmpd 2 EC50,6,Cells Total Intensity-Bckg (Cyto) wv2,15.956,up,Cells ER,intensity
+Cmpd 2 EC50,7,Cells Intensity SD (Cyto) wv2,14.465,up,Cells ER,intensity_distribution
+Cmpd 2 EC50,8,Nuclei Intensity/Global Bckg wv5,12.272,up,Nuclei Mito,background
+Cmpd 2 EC50,9,Cells Skewness wv4,-11.139,down,Cells AGP,intensity_distribution
+Cmpd 2 EC50,10,Nuclei Entropy wv5,-10.154,down,Nuclei Mito,texture
+Cmpd 2 EC20,1,Cells Intensity SD (Cyto) wv4,23.173,up,Cells AGP,intensity_distribution
+Cmpd 2 EC20,2,Nuclei Grey Level Non uniformity wv1,-19.387,down,Nuclei DNA,texture
+Cmpd 2 EC20,3,Cells Cyto/Bckg Intensity wv2,18.754,up,Cells ER,intensity
+Cmpd 2 EC20,4,Cells Intensity SD (Cyto) wv2,18.276,up,Cells ER,intensity_distribution
+Cmpd 2 EC20,5,Cells Cyto/Bckg Intensity wv4,16.912,up,Cells AGP,intensity
+Cmpd 2 EC20,6,Cells Run Length Non uniformity wv4,16.824,up,Cells AGP,texture
+Cmpd 2 EC20,7,Nuclei Intensity SD wv1,15.151,up,Nuclei DNA,intensity_distribution
+Cmpd 2 EC20,8,Cells Total Intensity-Bckg (Cyto) wv2,15.092,up,Cells ER,intensity
+Cmpd 2 EC20,9,Cells High Grey Level Run Emphasis wv5,12.93,up,Cells Mito,texture
+Cmpd 2 EC20,10,Cells Total Intensity-Bckg (Cyto) wv3,12.856,up,Cells RNA,intensity
+Cmpd 3 EC90,1,Cells Intensity SD (Cyto) wv4,30.124,up,Cells AGP,intensity_distribution
+Cmpd 3 EC90,2,Cells Run Length Non uniformity wv4,21.319,up,Cells AGP,texture
+Cmpd 3 EC90,3,Cells Total Intensity-Bckg (Cyto) wv2,18.059,up,Cells ER,intensity
+Cmpd 3 EC90,4,Cells Cyto/Bckg Intensity wv4,16.89,up,Cells AGP,intensity
+Cmpd 3 EC90,5,Cells Cyto/Bckg Intensity wv2,16.554,up,Cells ER,intensity
+Cmpd 3 EC90,6,Organelles Total Intensity wv4,15.765,up,Organelles AGP,intensity
+Cmpd 3 EC90,7,Cells Intensity SD (Cyto) wv2,14.568,up,Cells ER,intensity_distribution
+Cmpd 3 EC90,8,Cells Total Intensity-Bckg (Cyto) wv3,14.432,up,Cells RNA,intensity
+Cmpd 3 EC90,9,Cells Light Flux wv4,13.182,up,Cells AGP,intensity
+Cmpd 3 EC90,10,Nuclei Intensity/Global Bckg wv5,12.812,up,Nuclei Mito,background
+Cmpd 3 EC50,1,Cells Intensity SD (Cyto) wv4,40.671,up,Cells AGP,intensity_distribution
+Cmpd 3 EC50,2,Nuclei Grey Level Non uniformity wv1,-32.412,down,Nuclei DNA,texture
+Cmpd 3 EC50,3,Cells Cyto/Bckg Intensity wv2,32.159,up,Cells ER,intensity
+Cmpd 3 EC50,4,Cells Cyto/Bckg Intensity wv4,31.549,up,Cells AGP,intensity
+Cmpd 3 EC50,5,Cells Intensity SD (Cyto) wv2,31.539,up,Cells ER,intensity_distribution
+Cmpd 3 EC50,6,Nuclei Intensity SD wv1,28.97,up,Nuclei DNA,intensity_distribution
+Cmpd 3 EC50,7,Cells Total Intensity-Bckg (Cyto) wv2,27.786,up,Cells ER,intensity
+Cmpd 3 EC50,8,Cells Total Intensity-Bckg (Cyto) wv3,27.403,up,Cells RNA,intensity
+Cmpd 3 EC50,9,Cells High Grey Level Run Emphasis wv5,27.105,up,Cells Mito,texture
+Cmpd 3 EC50,10,Nuclei Minor Axis wv1,-22.323,down,Nuclei DNA,morphology
+Cmpd 3 EC20,1,Nuclei Grey Level Non uniformity wv1,-7.345,down,Nuclei DNA,texture
+Cmpd 3 EC20,2,Cells Intensity SD (Cyto) wv4,6.59,up,Cells AGP,intensity_distribution
+Cmpd 3 EC20,3,Nuclei Minor Axis wv1,-5.349,down,Nuclei DNA,morphology
+Cmpd 3 EC20,4,Cells Run Length Non uniformity wv4,5.208,up,Cells AGP,texture
+Cmpd 3 EC20,5,Nuclei Intensity SD wv1,4.685,up,Nuclei DNA,intensity_distribution
+Cmpd 3 EC20,6,Cells Light Flux wv4,-4.006,down,Cells AGP,intensity
+Cmpd 3 EC20,7,Nuclei Energy wv1,3.794,up,Nuclei DNA,texture
+Cmpd 3 EC20,8,Organelles Total Intensity wv4,3.417,up,Organelles AGP,intensity
+Cmpd 3 EC20,9,Cells Energy wv4,-3.157,down,Cells AGP,texture
+Cmpd 3 EC20,10,Cells Cyto/Bckg Intensity wv2,2.969,up,Cells ER,intensity

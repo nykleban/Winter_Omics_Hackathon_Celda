@@ -1,0 +1,25 @@
+compound,metric,EC20,EC50,EC90,monotonic,spearman_vs_dose
+Piperine,pct_dmso,109.4696,88.1942,68.0579,decreasing,-1.0
+Piperine,effect_strength,1.8834,5.2509,12.3832,increasing,1.0
+Piperine,median_abs_z,1.1232,2.1027,3.7453,increasing,1.0
+Piperine,maha,7.3877,20.2797,40.7663,increasing,1.0
+Piperine,rms_morph,1.9357,5.3834,12.7456,increasing,1.0
+Piperine,maha_morph,7.3163,20.0235,40.9468,increasing,1.0
+Cmpd 1,pct_dmso,97.4476,88.8676,40.4805,decreasing,-1.0
+Cmpd 1,effect_strength,1.3701,5.1375,9.0614,increasing,1.0
+Cmpd 1,median_abs_z,0.7937,1.811,3.5163,increasing,1.0
+Cmpd 1,maha,6.7162,22.2988,35.4112,increasing,1.0
+Cmpd 1,rms_morph,1.3587,5.2431,9.2917,increasing,1.0
+Cmpd 1,maha_morph,6.7812,23.2008,35.4905,increasing,1.0
+Cmpd 2,pct_dmso,67.4343,45.3442,12.5208,decreasing,-1.0
+Cmpd 2,effect_strength,6.4791,6.9435,16.7652,increasing,1.0
+Cmpd 2,median_abs_z,2.5116,2.7996,4.8971,increasing,1.0
+Cmpd 2,maha,21.2993,30.4591,49.031,increasing,1.0
+Cmpd 2,rms_morph,6.6189,7.1343,17.2429,increasing,1.0
+Cmpd 2,maha_morph,21.6734,31.28,49.9142,increasing,1.0
+Cmpd 3,pct_dmso,94.6541,46.2504,31.6678,decreasing,-1.0
+Cmpd 3,effect_strength,1.9003,11.4876,7.4116,NOT monotonic,0.5
+Cmpd 3,median_abs_z,0.893,4.2872,3.9386,NOT monotonic,0.5
+Cmpd 3,maha,8.8114,30.9779,26.1709,NOT monotonic,0.5
+Cmpd 3,rms_morph,1.9226,11.7955,7.6153,NOT monotonic,0.5
+Cmpd 3,maha_morph,8.9255,31.1742,27.2516,NOT monotonic,0.5

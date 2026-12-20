@@ -1,0 +1,21 @@
+class,feature,n_profiles,n_compounds,median_z_vs_dmso,frac_profiles_positive
+B  HDAC inhibitors,Nuclei area,26,13,6.02,0.885
+B  HDAC inhibitors,Cell area,26,13,0.37,0.577
+B  HDAC inhibitors,Nuclei mean DNA intensity,26,13,-0.952,0.269
+B  HDAC inhibitors,Nuclei integrated DNA,26,13,1.712,0.846
+A  tubulin / microtubule,Nuclei area,41,21,16.226,0.902
+A  tubulin / microtubule,Cell area,41,21,5.752,0.902
+A  tubulin / microtubule,Nuclei mean DNA intensity,41,21,-0.333,0.39
+A  tubulin / microtubule,Nuclei integrated DNA,41,21,10.847,0.854
+C  topoisomerase inhibitors,Nuclei area,38,18,7.355,0.737
+C  topoisomerase inhibitors,Cell area,38,18,1.498,0.737
+C  topoisomerase inhibitors,Nuclei mean DNA intensity,38,18,-2.631,0.211
+C  topoisomerase inhibitors,Nuclei integrated DNA,38,18,0.486,0.605
+D  Aurora kinase inhibitors,Nuclei area,22,11,22.588,1.0
+D  Aurora kinase inhibitors,Cell area,22,11,20.054,0.955
+D  Aurora kinase inhibitors,Nuclei mean DNA intensity,22,11,-1.051,0.409
+D  Aurora kinase inhibitors,Nuclei integrated DNA,22,11,12.272,0.955
+E  mTOR inhibitors,Nuclei area,30,15,1.146,0.8
+E  mTOR inhibitors,Cell area,30,15,1.253,0.9
+E  mTOR inhibitors,Nuclei mean DNA intensity,30,15,-1.391,0.033
+E  mTOR inhibitors,Nuclei integrated DNA,30,15,-0.983,0.133

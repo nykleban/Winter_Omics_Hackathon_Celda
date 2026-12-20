@@ -1,0 +1,76 @@
+feature,dose,r_with_count_in_DMSO,slope_per_100_cells,raw_z,density_adjusted_z,pct_of_shift_explained_by_density
+Nuclei Area wv1,EC20,0.7109,0.6625,0.6026,1.5413,-89.6222
+Nuclei Area wv1,EC50,0.7109,0.6625,2.4994,3.6239,-7.4883
+Nuclei Area wv1,EC80,0.7109,0.6625,8.9751,14.3198,-18.2814
+Nuclei Intensity wv1,EC20,-0.4975,-33.0058,-0.0716,-0.4916,-528.064
+Nuclei Intensity wv1,EC50,-0.4975,-33.0058,0.0231,-0.1179,566.2021
+Nuclei Intensity wv1,EC80,-0.4975,-33.0058,-3.9333,-5.5573,-29.1921
+Nuclei Max Intensity wv1,EC20,0.6164,1275.5841,4.6298,6.1418,-10.1137
+Nuclei Max Intensity wv1,EC50,0.6164,1275.5841,-0.6213,-0.553,26.1183
+Nuclei Max Intensity wv1,EC80,0.6164,1275.5841,-1.0907,0.3998,130.4265
+Cells Cell Count wv5,EC20,1.0,100.0,-0.7597,,100.0
+Cells Cell Count wv5,EC50,1.0,100.0,-0.2633,,100.0
+Cells Cell Count wv5,EC80,1.0,100.0,-2.3081,,100.0
+Cells Area wv5,EC20,-0.3094,-1.6929,1.0593,0.8223,22.1908
+Cells Area wv5,EC50,-0.3094,-1.6929,3.1078,3.0192,2.6213
+Cells Area wv5,EC80,-0.3094,-1.6929,12.7393,11.9968,5.6061
+Cells Intensity (Cell) wv5,EC20,-0.8379,-33.3676,0.0573,-1.0066,1110.1596
+Cells Intensity (Cell) wv5,EC50,-0.8379,-33.3676,-0.9923,-2.108,-22.2296
+Cells Intensity (Cell) wv5,EC80,-0.8379,-33.3676,-1.6447,-6.2194,-117.5838
+Cells Max Intensity wv5,EC20,0.52,5042.6658,0.3275,0.8025,-120.6407
+Cells Max Intensity wv5,EC50,0.52,5042.6658,-0.645,-0.5644,21.2255
+Cells Max Intensity wv5,EC80,0.52,5042.6658,-0.5235,0.7516,229.2641
+Organelles Cells with Org wv4,EC20,0.9838,109.0564,-0.6985,0.259,107.0008
+Organelles Cells with Org wv4,EC50,0.9838,109.0564,0.0866,1.8307,-299.0326
+Organelles Cells with Org wv4,EC80,0.9838,109.0564,-1.3464,4.8956,168.6501
+Organelles Org per Cell wv4,EC20,0.6908,0.0832,-0.3712,0.2016,141.4046
+Organelles Org per Cell wv4,EC50,0.6908,0.0832,1.0943,1.6746,-16.6209
+Organelles Org per Cell wv4,EC80,0.6908,0.0832,3.2134,6.3087,-49.6211
+Organelles Area wv4,EC20,0.2541,1.1549,0.3026,0.4862,-63.7899
+Organelles Area wv4,EC50,0.2541,1.1549,0.1951,0.257,-34.2882
+Organelles Area wv4,EC80,0.2541,1.1549,0.3749,0.943,-156.4601
+Organelles Intensity wv4,EC20,-0.4345,-84.0842,0.1331,-0.2074,247.9169
+Organelles Intensity wv4,EC50,-0.4345,-84.0842,0.0566,-0.0609,202.2544
+Organelles Intensity wv4,EC80,-0.4345,-84.0842,0.1154,-0.9348,869.3978
+Organelles 1 Cells with Org wv3,EC20,0.9821,89.6293,-0.8126,-0.3348,91.8109
+Organelles 1 Cells with Org wv3,EC50,0.9821,89.6293,-0.1229,0.6826,210.414
+Organelles 1 Cells with Org wv3,EC80,0.9821,89.6293,-1.6574,3.0651,136.7595
+Organelles 1 Org per Cell wv3,EC20,-0.168,-0.0147,-0.922,-1.0101,-13.8453
+Organelles 1 Org per Cell wv3,EC50,-0.168,-0.0147,0.6349,0.5685,6.9676
+Organelles 1 Org per Cell wv3,EC80,-0.168,-0.0147,5.7049,5.1169,6.7981
+Organelles 1 Area wv3,EC20,-0.4794,-0.0231,-0.0437,-0.441,-833.1378
+Organelles 1 Area wv3,EC50,-0.4794,-0.0231,-0.2166,-0.3706,-58.2779
+Organelles 1 Area wv3,EC80,-0.4794,-0.0231,-0.5729,-1.8156,-193.1645
+Organelles 1 Intensity wv3,EC20,-0.3031,-15.1478,-1.0365,-1.2611,-22.2193
+Organelles 1 Intensity wv3,EC50,-0.3031,-15.1478,-2.0568,-2.1271,-3.8803
+Organelles 1 Intensity wv3,EC80,-0.3031,-15.1478,-1.1086,-1.8002,-63.1134
+Organelles 2 Cells with Org wv3,EC20,1.0,100.0503,-0.7676,-2.3663,98.9745
+Organelles 2 Cells with Org wv3,EC50,1.0,100.0503,-0.2651,-0.5372,99.3258
+Organelles 2 Cells with Org wv3,EC80,1.0,100.0503,-2.3067,0.4063,100.0586
+Organelles 2 Average Fiber Length wv3,EC20,-0.0679,-0.0013,-0.0114,-0.0599,-451.3258
+Organelles 2 Average Fiber Length wv3,EC50,-0.0679,-0.0013,-1.3306,-1.2822,-1.3439
+Organelles 2 Average Fiber Length wv3,EC80,-0.0679,-0.0013,-1.9239,-1.9784,-8.1483
+Organelles 2 Intensity wv3,EC20,-0.4451,-14.3216,-0.7363,-1.1382,-45.9213
+Organelles 2 Intensity wv3,EC50,-0.4451,-14.3216,-1.368,-1.5734,-8.5656
+Organelles 2 Intensity wv3,EC80,-0.4451,-14.3216,-1.3548,-2.5235,-75.8259
+"DNA total, area x mean intensity (if 'Intensity' is a mean)",EC20,-0.1818,-1929.1603,0.1911,0.0512,72.2558
+"DNA total, area x mean intensity (if 'Intensity' is a mean)",EC50,-0.1818,-1929.1603,1.0995,1.0146,4.353
+"DNA total, area x mean intensity (if 'Intensity' is a mean)",EC80,-0.1818,-1929.1603,-0.34,-0.7329,-123.3928
+Nuclear fraction of cell area,EC20,0.7664,0.0015,-0.5647,0.026,103.1141
+Nuclear fraction of cell area,EC50,0.7664,0.0015,-1.0748,-1.2894,18.7747
+Nuclear fraction of cell area,EC80,0.7664,0.0015,-4.7655,-4.4258,37.1213
+Cytoplasm area (cell - nucleus),EC20,-0.443,-2.3554,0.9843,0.6855,34.1886
+Cytoplasm area (cell - nucleus),EC50,-0.443,-2.3554,2.7596,2.7967,4.2262
+Cytoplasm area (cell - nucleus),EC80,-0.443,-2.3554,11.5347,11.1238,8.8639
+Fraction of cells with wv4 organelles,EC20,0.7132,0.0082,-0.3277,0.2897,165.3151
+Fraction of cells with wv4 organelles,EC50,0.7132,0.0082,1.2211,1.9067,-15.3763
+Fraction of cells with wv4 organelles,EC80,0.7132,0.0082,2.4427,5.5335,-67.3875
+Fraction of cells with wv3 organelles (1),EC20,0.1789,0.0012,-0.472,-0.3241,28.7896
+Fraction of cells with wv3 organelles (1),EC50,0.1789,0.0012,0.6798,0.7009,-6.9274
+Fraction of cells with wv3 organelles (1),EC80,0.1789,0.0012,3.3347,3.6135,-12.3795
+Total wv4 organelle area per cell,EC20,0.4599,8.5222,0.0044,0.378,-8015.5238
+Total wv4 organelle area per cell,EC50,0.4599,8.5222,0.6237,0.7957,-19.4145
+Total wv4 organelle area per cell,EC80,0.4599,8.5222,1.7636,3.0184,-60.1913
+Total wv3 organelle (1) area per cell,EC20,-0.2901,-0.1212,-0.6558,-0.8686,-33.6043
+Total wv3 organelle (1) area per cell,EC50,-0.2901,-0.1212,0.3505,0.2717,21.7925
+Total wv3 organelle (1) area per cell,EC80,-0.2901,-0.1212,3.6503,2.9549,18.343

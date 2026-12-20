@@ -1,0 +1,14 @@
+condition,letter,compound,dose,n_wells,mean_cells,cv_cells_pct,pct_dmso,effect_strength,reproducibility,repro_min,signal,flag
+DMSO,B,DMSO,control,4,3007.0,12.2675,100.0,0.2259,-0.3733,-0.521,reference (negative control),
+Piperine EC90,C,Piperine,EC90,4,2046.5,10.1526,68.0579,12.3832,0.9561,0.9428,reproducible signal,
+Piperine EC50,D,Piperine,EC50,4,2652.0,15.7167,88.1942,5.2509,0.9413,0.874,reproducible signal,
+Piperine EC20,E,Piperine,EC20,4,3291.75,11.668,109.4696,1.8834,0.5631,0.4849,no reproducible signal,
+Cmpd 1 EC90,F,Cmpd 1,EC90,4,1217.25,6.9632,40.4805,9.0614,0.9745,0.959,reproducible signal,<50 % of DMSO cells: profile describes surviving cells
+Cmpd 1 EC50,G,Cmpd 1,EC50,4,2672.25,21.2403,88.8676,5.1375,0.8925,0.6586,reproducible signal,
+Cmpd 1 EC20,H,Cmpd 1,EC20,4,2930.25,5.1696,97.4476,1.3701,0.1868,-0.199,no reproducible signal,
+Cmpd 2 EC90,I,Cmpd 2,EC90,4,376.5,28.7463,12.5208,16.7652,0.9786,0.9707,reproducible signal,<50 % of DMSO cells: profile describes surviving cells
+Cmpd 2 EC50,J,Cmpd 2,EC50,4,1363.5,22.9315,45.3442,6.9435,0.9549,0.8935,reproducible signal,<50 % of DMSO cells: profile describes surviving cells
+Cmpd 2 EC20,O,Cmpd 2,EC20,4,2027.75,24.4451,67.4343,6.4791,0.5854,0.2573,no reproducible signal,
+Cmpd 3 EC90,L,Cmpd 3,EC90,4,952.25,37.9686,31.6678,7.4116,0.9318,0.8443,reproducible signal,<50 % of DMSO cells: profile describes surviving cells
+Cmpd 3 EC50,M,Cmpd 3,EC50,4,1390.75,10.6851,46.2504,11.4876,0.8047,0.6611,reproducible signal,<50 % of DMSO cells: profile describes surviving cells
+Cmpd 3 EC20,N,Cmpd 3,EC20,4,2846.25,14.3804,94.6541,1.9003,0.7614,0.5406,no reproducible signal,

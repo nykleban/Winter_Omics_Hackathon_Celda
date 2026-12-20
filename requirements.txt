@@ -1,0 +1,27 @@
+# Winter Omics Hackathon - Cell Painting phenotypic profiling
+# Python >= 3.11
+# Install:  pip install -r requirements.txt
+# Lock after install:  pip freeze > requirements.lock.txt
+
+# --- core ---
+numpy>=2.0
+pandas>=2.2
+scipy>=1.14
+scikit-learn>=1.5
+
+# --- io ---
+openpyxl>=3.1              # plate maps (.xlsx)
+
+# --- static figures (for slides / report) ---
+matplotlib>=3.9
+
+# --- interactive figures ---
+plotly>=5.24               # interactive PCA / heatmaps / dose-response
+nbformat>=5.10             # required by plotly inside notebooks
+
+# --- notebooks ---
+jupyterlab>=4.2
+
+# --- tests / notebook execution ---
+pytest>=8.0
+nbclient>=0.10

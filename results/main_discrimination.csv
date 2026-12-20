@@ -1,0 +1,18 @@
+scheme,variant,target,accuracy,chance_perm_mean,perm_p,n
+LORO,"asinh(z), all features",condition (12 classes),0.7292,0.0791,0.001,48
+LORO,"asinh(z), all features",compound (4 classes),0.75,0.2472,0.001,48
+LODO,"asinh(z), all features",compound (4 classes),0.1458,0.2043,0.6933,48
+LOCO,"asinh(z), all features",dose level (3 classes),0.5208,0.3347,0.007,48
+LODO,"asinh(z), all features","compound, EC20 only",0.1875,0.25,,16
+LODO,"asinh(z), all features","compound, EC50 only",0.1875,0.25,,16
+LODO,"asinh(z), all features","compound, EC90 only",0.0625,0.25,,16
+LORO,"z, all features",condition (12 classes),0.7083,0.0886,0.001,48
+LORO,"z, all features",compound (4 classes),0.7292,0.2566,0.001,48
+LODO,"z, all features",compound (4 classes),0.1458,0.212,0.7153,48
+LORO,"asinh(z), morphology only",condition (12 classes),0.7083,0.0808,0.001,48
+LORO,"asinh(z), morphology only",compound (4 classes),0.7292,0.2478,0.001,48
+LODO,"asinh(z), morphology only",compound (4 classes),0.1667,0.205,0.6324,48
+LORO,"asinh(z), cell-count adjusted (exploratory)",condition (12 classes),0.7292,0.0888,0.001,48
+LORO,"asinh(z), cell-count adjusted (exploratory)",compound (4 classes),0.7292,0.2525,0.001,48
+LODO,"asinh(z), cell-count adjusted (exploratory)",compound (4 classes),0.1875,0.254,0.6873,48
+LODO,"asinh(z), all features","compound, EC50<->EC90 only",0.125,0.1473,0.4116,32

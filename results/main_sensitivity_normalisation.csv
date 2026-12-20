@@ -1,0 +1,5 @@
+variant,spearman_effect_vs_baseline,top15_features_overlap_baseline,n_reproducible_conditions,median_repro,max_abs_z,effect[Piperine EC90],effect[Piperine EC50],effect[Piperine EC20],effect[Cmpd 1 EC90],effect[Cmpd 1 EC50],effect[Cmpd 1 EC20],effect[Cmpd 2 EC90],effect[Cmpd 2 EC50],effect[Cmpd 2 EC20],effect[Cmpd 3 EC90],effect[Cmpd 3 EC50],effect[Cmpd 3 EC20]
+mean/sd vs DMSO (task definition),1.0,1.0,8,0.9121,169.1963,12.3832,5.2509,1.8834,9.0614,5.1375,1.3701,16.7652,6.9435,6.4791,7.4116,11.4876,1.9003
+"mean/sd vs DMSO, sd floor 2 % of mean",0.986,0.8667,7,0.9194,102.3641,10.7908,4.1826,1.3705,6.8405,4.3729,1.198,13.2976,5.1898,5.7047,6.7793,10.0176,1.509
+median/MAD vs DMSO,0.8811,0.6667,8,0.9613,4010.4828,41.3412,16.8177,3.5116,80.1814,14.9138,3.7924,274.962,63.0391,23.0089,66.5328,59.5557,7.0949
+plate z (all 52 wells),0.965,0.1333,7,0.8246,6.8004,1.5114,0.9031,0.4705,1.4178,0.9033,0.4273,2.0691,1.2493,1.0874,1.3785,1.7166,0.4127
