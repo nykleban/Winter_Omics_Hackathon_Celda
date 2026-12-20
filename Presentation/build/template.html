@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cell Painting: анімації для доповіді</title>
+<meta name="claude:search" content="П'ять білих слайдів 16:9 з анімаціями за реальними результатами аналізу Cell Painting: три питання, відбір ознак і відтворюваність, планшет із 52 лунок і доза-ефект, схожість профілів сполук, висновки">
+<style>
+/*FONTS*/
+:root{--navy:#1F2328;--grey:#5B6472}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--navy);font-family:'Source Sans 3','Segoe UI',Arial,sans-serif}
+header.top{max-width:1200px;margin:0 auto;padding:24px 20px 4px}
+header.top h1{font-size:20px;margin:0 0 4px}
+header.top p{margin:0;color:var(--grey);font-size:14px}
+main{max-width:1200px;margin:0 auto;padding:12px 20px 48px}
+figure.slide{margin:24px 0 0}
+.frame{background:#fff;box-shadow:0 0 0 1px #E5E7EB}
+.frame svg{display:block;width:100%;height:auto}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--grey)}
+button.re{font:inherit;font-size:13px;border:1px solid #9CA3AF;background:#fff;color:#222;padding:5px 12px;border-radius:0;cursor:pointer}
+button.re:hover{background:#F3F4F6}
+button.re:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+body.pres{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#fff}
+body.pres header.top{display:none}
+body.pres main{padding:0;max-width:none;width:100%}
+body.pres figure.slide{margin:0 auto;width:min(100vw,177.78vh)}
+body.pres .frame{box-shadow:none}
+body.pres .bar{display:none}
+#hint{display:none}
+body.pres #hint{display:block;position:fixed;right:14px;bottom:8px;font-size:12px;color:#9CA3AF;opacity:.9;pointer-events:none;transition:opacity 1.2s}
+body.pres #hint.gone{opacity:0}
+.frame svg{will-change:transform;text-rendering:optimizeSpeed}
+.frame{contain:layout paint}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Cell Painting: анімації до доповіді</h1>
+<p>Кожна анімація малюється з наших таблиць у results/, тому числа на ній збігаються зі звітом.</p><p style="margin-top:10px"><button class="re" id="presbtn" type="button">▶ Режим презентації</button> <span style="font-size:13px;color:#5B6472;margin-left:8px">стрілки ← → гортають, G повертає до списку, F повний екран</span></p>
+</header>
+<main id="main"></main>
+<script>
+const D = /*DATA*/null;
+const NS='http://www.w3.org/2000/svg';
+const INK='#1F2328',GREY='#5F6673',SOFT='#9AA1AB',GUIDE='#D3D8DE';
+const QC=['#0E8F5F','#EA7A0C','#1E4FA3'];
+const FONT="'Source Sans 3','Segoe UI',Arial,sans-serif";
+const CH={wv1:'#0072B2',wv2:'#009E73',wv3:'#E69F00',wv4:'#CC79A7',wv5:'#56B4E9'};
+const CHN={wv1:'wv1 ДНК (ядро)',wv2:'wv2 ER',wv3:'wv3 РНК',wv4:'wv4 мембрана і каркас',wv5:'wv5 мітохондрії'};
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const K=REDUCE?0.02:1.3;
+const runs={};
+const fmt=(x,d=1)=>x.toFixed(d).replace('.',',');
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(h,t)=>{const c=hex(h);return 'rgb('+c.map(v=>Math.round(255+(v-255)*t)).join(',')+')'};
+/* multi-stop gradient: stops = [[r,g,b],...], t in 0..1 */
+const grad=(stops,t)=>{t=Math.max(0,Math.min(1,t));const n=stops.length-1,i=Math.min(n-1,Math.floor(t*n)),u=t*n-i;const a=stops[i],b=stops[i+1];return 'rgb('+a.map((v,k)=>Math.round(v+(b[k]-v)*u)).join(',')+')'};
+const G1=[[200,234,215],[120,200,160],[30,152,104],[10,98,64]];
+const G2=[[255,246,214],[250,190,70],[234,122,12],[140,48,10]];
+const G3=[[232,240,252],[130,170,222],[30,79,163],[14,36,92]];
+function S(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a||{})e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function T(p,x,y,s,o){o=o||{};const e=S('text',{x,y,'font-size':o.size||16,'font-weight':o.weight||400,fill:o.fill||INK,'text-anchor':o.anchor||'start','font-family':FONT},p);if(o.op!==undefined)e.style.opacity=o.op;e.textContent=s;return e}
+function sleep(ms,id,sc){return new Promise((res,rej)=>setTimeout(()=>runs[sc]===id?res():rej('cancel'),ms*K))}
+function tween(ms,f,id,sc){return new Promise((res,rej)=>{const t0=performance.now(),d=ms*K;(function step(now){if(runs[sc]!==id)return rej('cancel');let t=d<=0?1:Math.min(1,(now-t0)/d);const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;f(e);t<1?requestAnimationFrame(step):res()})(t0)})}
+const fade=(e,o,ms)=>{e.style.transition='opacity '+((ms||500)*K)+'ms';e.style.opacity=o};
+const wrap=(p,x,y,str,n,o)=>{const w=str.split(' ');let l='',out=[];w.forEach(t=>{if((l+' '+t).trim().length>n){out.push(l);l=t}else l=(l+' '+t).trim()});out.push(l);return out.map((q,i)=>T(p,x,y+i*(o.lh||o.size+5),q,o))};
+/* three dots in the corner: which question is on this slide */
+function tracker(svg,cur){[0,1,2].forEach(i=>{const x=1176+i*22,on=cur===i||cur===-1;S('circle',{cx:x,cy:46,r:on?7:6,fill:on?QC[i]:'#fff',stroke:QC[i],'stroke-width':1.6},svg)})}
+function frameHead(svg,q,qtext,title,sub){
+  S('rect',{x:0,y:0,width:1280,height:720,fill:'#fff'},svg);
+  const c=QC[q-1];
+  T(svg,54,104,String(q),{size:92,weight:700,fill:c});
+  T(svg,136,56,'Питання '+q+'. '+qtext,{size:16,weight:600,fill:c});
+  T(svg,136,92,title,{size:25,weight:600});
+  T(svg,136,117,sub,{size:14.5,fill:GREY});
+  tracker(svg,q-1);
+}
+function mark(p,sh,x,y,fill,stroke){const o={fill,stroke:stroke||'#fff','stroke-width':1.3};
+  if(sh==='c')return S('circle',{cx:x,cy:y,r:6,...o},p);
+  if(sh==='s')return S('rect',{x:x-5.5,y:y-5.5,width:11,height:11,...o},p);
+  if(sh==='t')return S('polygon',{points:`${x},${y-7} ${x+7},${y+5} ${x-7},${y+5}`,...o},p);
+  return S('polygon',{points:`${x},${y-8} ${x+7},${y} ${x},${y+8} ${x-7},${y}`,...o},p)}
+const STY={'Piperine':{dash:'',sh:'c',col:INK},'Cmpd 1':{dash:'7 4',sh:'s',col:INK},'Cmpd 2':{dash:'1.5 4',sh:'t',col:INK},'Cmpd 3':{dash:'',sh:'d',col:QC[1]}};
+
+/* ---------- scene 1: warm-up (question 1) ---------- */
+const sc1={build(svg){
+  svg.innerHTML='';const Q=QC[0];
+  frameHead(svg,1,'Чи дають сполуки відтворюваний сигнал?','З 238 ознак лишається 106, і 8 з 12 умов дають відтворюваний сигнал','Відбір ознак за трьома правилами завдання, потім перевірка, чи схожі між собою чотири повтори кожної умови');
+  const dots=D.feat.map((f,i)=>{const c=S('circle',{cx:78+(i%17)*30,cy:172+Math.floor(i/17)*28,r:10,fill:CH[f.ch]},svg);c.style.transition='opacity .6s, fill .4s';return c});
+  let lx=60;Object.keys(CH).forEach(k=>{S('circle',{cx:lx+6,cy:578,r:6,fill:CH[k]},svg);T(svg,lx+18,583,CHN[k],{size:12.5,fill:GREY});lx+=CHN[k].length*7+40});
+  T(svg,60,602,'Колір точки це канал фарбування. Відкинуті ознаки стають сірими.',{size:12.5,fill:GREY});
+  const num=T(svg,690,344,'238',{size:76,weight:600,anchor:'middle'});
+  T(svg,690,376,'ознак',{size:18,fill:GREY,anchor:'middle'});
+  const cap=T(svg,60,636,'',{size:20});
+  const SN=['1  Кількість клітин','2  Відбір ознак','3  z-score відносно DMSO','4  Профіль умови','5  Сила ефекту','6  Відтворюваність'];
+  const steps=SN.map((n,i)=>({t:T(svg,60+i*194,666,n,{size:13,fill:SOFT})}));
+  this.o={svg,dots,num,cap,steps};
+},
+async play(id){
+  const Q=QC[0];
+  const sc='s2',{svg,dots,num,cap,steps}=this.o,sl=ms=>sleep(ms,id,sc),tw=(ms,f)=>tween(ms,f,id,sc);
+  const act=l=>steps.forEach((o,i)=>{const on=l.includes(i);o.t.setAttribute('fill',on?Q:SOFT);o.t.setAttribute('font-weight',on?700:400)});
+  const setCap=s=>{cap.textContent=s;cap.style.opacity=0;fade(cap,1,300)};
+  setCap('Старт: 238 числових ознак на кожну лунку (вивід IN Carta)');await sl(1500);
+  setCap('Крок 2а: однакові в усіх лунках. Прибрано 0');act([1]);await sl(1600);
+  setCap('Крок 2б: майже не змінюються в контролі DMSO (CV менше 0,1 %). Прибрано 5');
+  const cv=dots.filter((_,i)=>D.feat[i].st==='cv');cv.forEach(c=>c.setAttribute('fill',INK));await sl(700);
+  cv.forEach(c=>{c.setAttribute('fill',GUIDE)});await tw(900,e=>num.textContent=Math.round(238-5*e));await sl(1200);
+  setCap('Крок 2в: майже дублюють іншу ознаку (|r| більше 0,95). Прибрано 127');
+  const co=dots.filter((_,i)=>D.feat[i].st==='corr');co.forEach(c=>c.setAttribute('fill',INK));await sl(500);
+  await tw(2600,e=>{const k=Math.floor(e*co.length);co.forEach((c,i)=>{if(i<k)c.setAttribute('fill',GUIDE)});num.textContent=Math.round(233-127*e)});
+  co.forEach(c=>c.setAttribute('fill',GUIDE));num.textContent='106';await sl(600);
+  setCap('Лишилось 106 ознак. Далі: z-score відносно DMSO, медіана 4 повторів, профіль умови');act([2,3]);
+  const kept=dots.filter((_,i)=>D.feat[i].st==='kept');
+  await tw(800,e=>kept.forEach(c=>c.setAttribute('r',10+3*Math.sin(e*Math.PI))));await sl(900);
+  // right panel: bars
+  const g=S('g',{},svg);g.style.opacity=0;
+  T(g,820,156,'Відтворюваність: чи схожі 4 повтори умови',{size:16.5,weight:600});
+  T(g,820,176,'медіана попарних кореляцій 4 повторів',{size:13,fill:GREY});
+  const order=['Piperine','Cmpd 1','Cmpd 2','Cmpd 3'],dz=['EC20','EC50','EC90'];
+  const rows=[];order.forEach(c=>dz.forEach(d=>rows.push(D.cond.find(r=>r.compound===c&&r.dose===d))));
+  const x0=950,W=270,y0=206,P=28,gy=i=>y0+i*P+Math.floor(i/3)*8;
+  rows.forEach((r,i)=>{T(g,x0-10,gy(i)+16,r.condition,{size:13.5,anchor:'end'})});
+  S('line',{x1:x0,y1:y0-6,x2:x0,y2:gy(11)+P,stroke:GREY},g);
+  const tx=x0+0.8*W;S('line',{x1:tx,y1:y0-10,x2:tx,y2:gy(11)+P,stroke:INK,'stroke-dasharray':'5 4','stroke-width':1.2},g);
+  T(g,tx,y0-16,'поріг 0,8',{size:12,anchor:'middle',weight:600});
+  const pts=rows.map((r,i)=>{const ok=r.reproducibility>=0.8;const d=S('rect',{x:x0,y:gy(i)+2,width:0,height:22,fill:grad(G1,Math.max(0.04,Math.min(1,(r.reproducibility-0.45)/0.55)))},g);const v=T(g,x0+6,gy(i)+18,'',{size:13,fill:ok?INK:GREY,weight:600});return{d,v,r,ok,i}});
+  T(g,820,gy(11)+P+26,'Чим темніший стовпчик, тим відтворюваніший сигнал.',{size:12.5,fill:GREY});
+  fade(g,1,500);act([5]);await sl(700);
+  for(const o of pts){await tw(260,e=>{const w=W*o.r.reproducibility*e;o.d.setAttribute('width',Math.max(0,w));o.v.setAttribute('x',x0+w+6);o.v.textContent=fmt(o.r.reproducibility*e,2)})}
+  const hi=pts.find(o=>o.r.condition==='Cmpd 3 EC50');hi.v.textContent=fmt(hi.r.reproducibility,3)+' на межі';
+  setCap('Результат: 8 з 12 умов відтворювані. Усі EC20 ні, і це очікувано для слабкої дози');act([0,1,2,3,4,5]);
+}};
+
+/* ---------- scene 2: plate and doses (question 2) ---------- */
+const LET='ABCDEFGHIJKLMNOP';
+const sc2={build(svg){
+  svg.innerHTML='';const Q=QC[1];
+  frameHead(svg,2,'Як ефект залежить від дози?','52 лунки: 4 сполуки у 3 дозах і контроль DMSO, по 4 повтори','Колір лунки це кількість клітин у відсотках від DMSO: що темніше, то більше клітин вижило. Колонки 1-6 планшета 384');
+  const stepP=29,x0=100,y0=164,NC=6;
+  for(let r=0;r<16;r++){T(svg,x0-26,y0+r*stepP+4,LET[r],{size:12,fill:GREY,anchor:'middle'});for(let c=0;c<NC;c++){S('circle',{cx:x0+c*stepP,cy:y0+r*stepP,r:11.5,fill:'#fff',stroke:'#EADFCB'},svg)}}
+  for(let c=0;c<NC;c++)T(svg,x0+c*stepP,y0-18,String(c+1),{size:11,fill:GREY,anchor:'middle'});
+  const dm=D.wells.filter(w=>w.compound==='DMSO');const dmean=dm.reduce((a,w)=>a+w.cells,0)/dm.length;
+  const col=p=>grad(G2,p/100);
+  const wells=D.wells.map(w=>{let l=w.well[0];if(l==='O')l='K';const r=LET.indexOf(l),c=parseInt(w.well.slice(1))-1;const e=S('circle',{cx:x0+c*stepP,cy:y0+r*stepP,r:0,fill:col(100*w.cells/dmean),stroke:'#fff','stroke-width':1.5},svg);return{w,e,r,c}});
+  const rowsInfo={};wells.forEach(o=>{(rowsInfo[o.w.condition]=rowsInfo[o.w.condition]||{r:o.r,c:o.c})});
+  const lab={};Object.keys(rowsInfo).forEach(k=>{const ri=rowsInfo[k];const cr=D.cond.find(r=>r.condition===k);const txt=k==='DMSO'?'DMSO (контроль)':k+' · '+Math.round(cr.pct_dmso)+' %';lab[k]=T(svg,x0+NC*stepP-6,y0+ri.r*stepP+5,txt,{size:14,weight:500,op:0})});
+  const gd=S('defs',{},svg),lg=S('linearGradient',{id:'lg2'},gd);[0,.34,.67,1].forEach(o=>S('stop',{offset:o,'stop-color':col(o*100)},lg));
+  S('rect',{x:80,y:632,width:200,height:9,fill:'url(#lg2)'},svg);T(svg,80,656,'0 %',{size:11,fill:GREY});T(svg,280,656,'100 % клітин',{size:11,fill:GREY,anchor:'end'});
+  // legend of compounds
+  ['Piperine','Cmpd 1','Cmpd 2','Cmpd 3'].forEach((c,i)=>{const x=540+i*130,st=STY[c];S('line',{x1:x,y1:156,x2:x+26,y2:156,stroke:st.col,'stroke-width':2.4,'stroke-dasharray':st.dash,'stroke-linecap':st.dash?'round':'butt'},svg);mark(svg,st.sh,x+13,156,st.col);T(svg,x+34,161,c,{size:14})});
+  const mk=(y,h,title,ymax,vk,dashY)=>{
+    const X=[660,880,1100];T(svg,540,y-14,title,{size:16,weight:600});
+    for(let i=0;i<=4;i++){const yy=y+h-h*i/4;S('line',{x1:600,y1:yy,x2:1170,y2:yy,stroke:'#E6E9ED','stroke-dasharray':'1 5','stroke-linecap':'round','stroke-width':1.4},svg);T(svg,592,yy+4,fmt(ymax*i/4,0),{size:11,fill:GREY,anchor:'end'})}
+    ['EC20','EC50','EC90'].forEach((d,i)=>T(svg,X[i],y+h+20,d,{size:12,fill:GREY,anchor:'middle'}));
+    if(dashY!==undefined){const yy=y+h-h*dashY/ymax;S('line',{x1:600,y1:yy,x2:1170,y2:yy,stroke:GREY,'stroke-dasharray':'5 4','stroke-width':1},svg);T(svg,1176,yy+4,'DMSO',{size:11,fill:GREY})}
+    const pts={};['Piperine','Cmpd 1','Cmpd 2','Cmpd 3'].forEach(c=>{pts[c]=['EC20','EC50','EC90'].map((d,i)=>{const r=D.cond.find(q=>q.compound===c&&q.dose===d);return{x:X[i],y:y+h-h*r[vk]/ymax,v:r[vk]}})});
+    return pts};
+  const c1=mk(208,165,'Клітин, % від DMSO',120,'pct_dmso',100),c2=mk(458,138,'Сила ефекту (RMS z)',20,'effect_strength');
+  const lines=[];
+  [c1,c2].forEach(ch=>Object.keys(ch).forEach(c=>{const p=ch[c],st=STY[c];const segs=[];for(let i=0;i<2;i++){const l=S('line',{x1:p[i].x,y1:p[i].y,x2:p[i+1].x,y2:p[i+1].y,stroke:st.col,'stroke-width':2.4,'stroke-dasharray':st.dash,'stroke-linecap':st.dash?'round':'butt'},svg);l.style.opacity=0;segs.push(l)}const dots=p.map(q=>{const d=mark(svg,st.sh,q.x,q.y,st.col);d.style.opacity=0;return d});lines.push({segs,dots})}));
+  const cap=T(svg,340,652,'',{size:19});
+  this.o={svg,wells,lab,rowsInfo,lines,cap,c2};
+},
+async play(id){
+  const Q=QC[1];
+  const sc='s3',{svg,wells,lab,lines,cap,c2}=this.o,sl=ms=>sleep(ms,id,sc),tw=(ms,f)=>tween(ms,f,id,sc);
+  const setCap=s=>{cap.textContent=s;cap.style.opacity=0;fade(cap,1,300)};
+  const reveal=async(filter,k)=>{const ws=wells.filter(filter);await tw(600,e=>ws.forEach(o=>o.e.setAttribute('r',11.5*e)));[...new Set(ws.map(o=>o.w.condition))].forEach(c=>fade(lab[c],1,400));if(k!==undefined){lines.forEach(l=>{if(k>0)fade(l.segs[k-1],1,500);fade(l.dots[k],1,500)})}};
+  setCap('Контроль: 4 лунки DMSO, розчинник без сполуки');await reveal(o=>o.w.compound==='DMSO');await sl(1400);
+  setCap('Слабка доза EC20: клітин майже стільки ж, профіль ще слабкий');await reveal(o=>o.w.dose==='EC20',0);await sl(2000);
+  setCap('Середня доза EC50: клітин вже помітно менше');await reveal(o=>o.w.dose==='EC50',1);await sl(2000);
+  setCap('Найсильніша доза EC90: Cmpd 2 лишає лише 13 % клітин');await reveal(o=>o.w.dose==='EC90',2);await sl(900);
+  const p=c2['Cmpd 3'][2];const ring=S('circle',{cx:p.x,cy:p.y,r:14,fill:'none',stroke:Q,'stroke-width':1.6},svg);ring.style.opacity=0;fade(ring,1,500);
+  T(svg,1170,p.y+46,'Cmpd 3: EC90 слабший за EC50 (немонотонно)',{size:13.5,fill:Q,anchor:'end',weight:600}).style.opacity=1;
+  setCap('Кількість клітин падає з дозою, а сила ефекту у Cmpd 3 при EC90 нижча, ніж при EC50');
+}};
+
+/* ---------- scene 3: similarity and discrimination (question 3) ---------- */
+const sc3={build(svg){
+  svg.innerHTML='';const Q=QC[2];
+  frameHead(svg,3,'Чи можна за профілем розрізнити сполуки?','Профілі однієї сполуки в різних дозах не схожіші, ніж профілі різних сполук','Кореляція профілів умов за 106 ознаками. Рамка обводить одну сполуку в трьох дозах, число в кружку це кореляція × 100');
+  const order=D.sim.order,M=D.sim.m,gx=190,gy=210,st=44,sy=33;
+  const col=p=>grad(G3,p);
+  ['Piperine','Cmpd 1','Cmpd 2','Cmpd 3'].forEach((c,k)=>{T(svg,gx+(k*3+1)*st,168,c,{size:14,weight:600,anchor:'middle'});['20','50','90'].forEach((d,i)=>T(svg,gx+(k*3+i)*st,189,d,{size:11,fill:GREY,anchor:'middle'}))});
+  order.forEach((o,r)=>T(svg,gx-26,gy+r*sy+4,o,{size:12.5,anchor:'end'}));
+  const rowsG=order.map((o,r)=>{const g=S('g',{},svg);g.style.opacity=0;order.forEach((p,c)=>{const v=M[r][c];S('circle',{cx:gx+c*st,cy:gy+r*sy,r:14,fill:col(v)},g);T(g,gx+c*st,gy+r*sy+4,String(Math.round(v*100)),{size:10.5,weight:600,anchor:'middle',fill:v>.5?'#fff':'#1E2B4A'})});return g});
+  const boxes=[0,1,2,3].map(k=>{const b=S('rect',{x:gx+k*3*st-20,y:gy+k*3*sy-17,width:2*st+40,height:2*sy+34,fill:'none',stroke:INK,'stroke-width':1.3},svg);b.style.opacity=0;return b});
+  const m=D.sim.means;
+  const note=T(svg,60,626,'',{size:16,weight:600});const note2=T(svg,60,648,'',{size:13,fill:GREY});
+  note.textContent='Середня схожість пар: та сама сполука, інша доза '+fmt(m.comp,2)+' · та сама доза, інша сполука '+fmt(m.dose,2)+' · різні і сполука, і доза '+fmt(m.other,2);note.style.opacity=0;
+  note2.textContent='Ймовірна причина (гіпотеза): у сильних дозах усі сполуки вбивають клітини, і профіль відображає це спільне пошкодження.';note2.style.opacity=0;
+  // right panel: bars
+  const g=S('g',{},svg);g.style.opacity=0;
+  T(g,800,160,'Наскільки точно сполуку можна вгадати?',{size:16.5,weight:600});
+  T(g,800,180,'точність на 48 лунках із сполукою; тонка смужка це вгадування наосліп',{size:12.5,fill:GREY});
+  const W=330,items=[
+   {y:232,lab:['Решта повторів тієї ж умови в навчанні','здебільшого впізнавання рядка планшета'],v:D.disc.loro,col:grad(G3,.4)},
+   {y:342,lab:['Цілу дозу прибрано з навчання','профіль не переноситься на іншу дозу'],v:D.disc.lodo,col:grad(G3,.75)},
+   {y:452,lab:['Цілу сполуку прибрано з навчання','зате рівень дози (3 класи) впізнається'],v:D.disc.loco,col:grad(G3,.75)}];
+  const bars=items.map(it=>{T(g,800,it.y,it.lab[0],{size:14,weight:600});T(g,800,it.y+18,it.lab[1],{size:12.5,fill:GREY});
+    S('rect',{x:800,y:it.y+30,width:W,height:20,fill:'#EEF1F6'},g);const b=S('rect',{x:800,y:it.y+30,width:0,height:20,fill:it.col},g);
+    S('rect',{x:800,y:it.y+56,width:W*it.v[1],height:5,fill:SOFT},g);T(g,800+W*it.v[1]+8,it.y+62,'наосліп '+Math.round(it.v[1]*100)+' %',{size:12,fill:GREY});
+    const v=T(g,800+W+10,it.y+46,'',{size:20,weight:700,fill:QC[2]});return{b,v,it}});
+  this.o={rowsG,boxes,note,note2,g,bars,W};
+},
+async play(id){
+  const sc='s4',{rowsG,boxes,note,note2,g,bars,W}=this.o,sl=ms=>sleep(ms,id,sc),tw=(ms,f)=>tween(ms,f,id,sc);
+  await sl(400);
+  for(const r of rowsG){fade(r,1,350);await sl(220)}
+  await sl(600);for(const b of boxes){fade(b,1,350);await sl(300)}
+  await sl(500);fade(note,1,500);await sl(500);fade(note2,1,500);await sl(1500);
+  fade(g,1,500);await sl(500);
+  for(const b of bars){await tw(900,e=>{b.b.setAttribute('width',W*b.it.v[0]*e);b.v.textContent=Math.round(b.it.v[0]*100*e)+' %'});await sl(300)}
+}};
+
+/* ---------- scene 5: answers ---------- */
+const sc5={build(svg){
+  svg.innerHTML='';
+  S('rect',{x:0,y:0,width:1280,height:720,fill:'#fff'},svg);
+  tracker(svg,-1);
+  T(svg,60,84,'Відповіді на три питання',{size:32,weight:600});
+  const rows=[
+   {n:'1',q:'Чи дають сполуки відтворюваний сигнал?',txt:'Так: вісім з дванадцяти умов проходять поріг 0,8. Усі EC20 не проходять, і це очікувано для слабкої дози. Cmpd 3 EC50 проходить на межі, 0,805.',big:'8 з 12',cap:'умов із сигналом',tag:'Виконано'},
+   {n:'2',q:'Як ефект залежить від дози?',txt:'Клітин лишається менше з дозою в усіх сполук. Сила ефекту росте з дозою у трьох із чотирьох. У Cmpd 3 при EC90 ефект слабший, ніж при EC50, причина це гіпотеза.',big:'3 з 4',cap:'сполук із ростом ефекту',tag:'Виконано'},
+   {n:'3',q:'Чи можна за профілем розрізнити сполуки?',txt:'Надійно ні. Профіль однієї дози не передбачає іншу, а точність 75 % це впізнавання рядка планшета, а не біології. Це обґрунтований негативний результат.',big:'15 %',cap:'для нової дози, наосліп 20 %',tag:'Виконано: негативний результат'}];
+  const R=rows.map((c,i)=>{const y=142+i*140,Q=QC[i];const g=S('g',{},svg);g.style.opacity=0;
+    T(g,60,y+62,c.n,{size:76,weight:700,fill:Q});
+    T(g,150,y+22,c.q,{size:25,weight:700});
+    wrap(g,150,y+54,c.txt,100,{size:16.5,fill:'#3A414C',lh:24});
+    T(g,150,y+114,c.tag,{size:15,weight:700,fill:Q});
+    T(g,1220,y+56,c.big,{size:58,weight:700,fill:Q,anchor:'end'});
+    T(g,1220,y+84,c.cap,{size:15,fill:GREY,anchor:'end'});
+    return g});
+  const nx=S('g',{},svg);nx.style.opacity=0;
+  wrap(nx,60,606,'Обмеження: кожна умова лежить в одному рядку планшета, а контроль DMSO лише в рядку B, тому ефект сполуки й положення на планшеті розділити неможливо.',170,{size:14.5,fill:INK});
+  wrap(nx,60,648,'Що зробили б далі: контроль DMSO у кількох рядках планшета, більше повторів в різних рядках, текстурні ознаки й додаткові дози.',170,{size:14.5,fill:GREY});
+  this.o={R,nx};
+},
+async play(id){
+  const sc='s5',{R,nx}=this.o,sl=ms=>sleep(ms,id,sc);
+  await sl(500);for(const g of R){fade(g,1,800);await sl(2600)}
+  await sl(500);fade(nx,1,700);
+}};
+
+/* ---------- scene 0: three questions ---------- */
+const sc0={build(svg){
+  svg.innerHTML='';
+  S('rect',{x:0,y:0,width:1280,height:720,fill:'#fff'},svg);
+  tracker(svg,-1);
+  T(svg,640,110,'Три питання, на які ми відповідали',{size:38,weight:600,anchor:'middle'});
+  T(svg,640,142,'Дані Cell Painting від Enamine: чотири сполуки в трьох дозах на клітинах 4T1, 52 лунки планшета',{size:16,fill:GREY,anchor:'middle'});
+  const cols=[
+   ['1','Чи дають сполуки відтворюваний сигнал?','Готуємо дані (238 ознак, після відбору 106) і перевіряємо, чи схожі між собою чотири повтори кожної умови.'],
+   ['2','Як ефект залежить від дози?','Дивимось, скільки клітин лишається і наскільки змінюється профіль у трьох дозах. Перевіряємо, чи залежність монотонна.'],
+   ['3','Чи можна за профілем розрізнити сполуки?','Порівнюємо профілі й перевіряємо, наскільки надійно сполуку можна вгадати. Негативний результат теж результат, якщо він обґрунтований.']];
+  const R=cols.map((q,i)=>{const cx=240+i*400;const g=S('g',{},svg);g.style.opacity=0;
+    T(g,cx,330,q[0],{size:150,weight:700,anchor:'middle',fill:QC[i]});
+    wrap(g,cx,388,q[1],22,{size:26,weight:700,anchor:'middle',lh:33});
+    wrap(g,cx,494,q[2],40,{size:16,anchor:'middle',fill:'#3A414C',lh:23});
+    return g});
+  const nx=S('g',{},svg);nx.style.opacity=0;
+  this.o={R,nx};
+},
+async play(id){
+  const sc='s1',{R,nx}=this.o,sl=ms=>sleep(ms,id,sc);
+  await sl(500);for(const g of R){fade(g,1,800);await sl(2600)}
+  await sl(300);fade(nx,1,700);
+}};
+
+const SCENES=[sc0,sc1,sc2,sc3,sc5];
+
+const figs=[];let pres=false,cur=0,playing=null;
+function stopAll(except){SCENES.forEach(x=>{if(x!==except)runs[x.name]++});}
+function startScene(sc){stopAll(sc);sc.started=true;playing=sc;const id=++runs[sc.name];sc.build.call(sc,sc.svg);
+  sc.play.call(sc,id).then(()=>{if(playing===sc){playing=null;next()}}).catch(e=>{if(e!=='cancel')console.error(e)})}
+const vis=new Set();
+function next(){if(pres||playing)return;const c=SCENES.filter(x=>vis.has(x)&&!x.started)[0];if(c)startScene(c)}
+SCENES.forEach((sc,i)=>{
+  const fig=document.createElement('figure');fig.className='slide';
+  fig.innerHTML='<div class="frame"><svg viewBox="0 0 1280 720" role="img" aria-label="Слайд '+(i+1)+'"></svg></div><div class="bar"><span>Слайд '+(i+1)+' з 5</span><button class="re" type="button">↻ Відтворити знову</button></div>';
+  main.appendChild(fig);figs.push(fig);sc.svg=fig.querySelector('svg');sc.name='s'+(i+1);runs[sc.name]=0;sc.started=false;
+  sc.go=()=>startScene(sc);
+  fig.querySelector('button').addEventListener('click',sc.go);
+  sc.build.call(sc,sc.svg);
+  new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)vis.add(sc);else{vis.delete(sc);if(!pres&&sc.started&&playing===sc){runs[sc.name]++;playing=null;sc.started=false;sc.build.call(sc,sc.svg)}}});next()},{threshold:.6}).observe(sc.svg);
+});
+const hint=document.createElement('div');hint.id='hint';hint.textContent='← → гортати · F повний екран · G усе списком';document.body.appendChild(hint);setTimeout(()=>hint.classList.add('gone'),6000);
+function showSlide(i){cur=Math.max(0,Math.min(SCENES.length-1,i));figs.forEach((f,k)=>f.style.display=k===cur?'':'none');SCENES[cur].go()}
+function setPres(on){pres=on;document.body.classList.toggle('pres',on);
+  if(on){showSlide(cur)}
+  else{figs.forEach(f=>f.style.display='');stopAll();playing=null;SCENES.forEach(x=>{x.started=false;x.build.call(x,x.svg)});window.scrollTo(0,0);setTimeout(next,100)}}
+function fs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}}
+document.getElementById('presbtn').addEventListener('click',()=>setPres(true));
+addEventListener('keydown',e=>{
+  if(e.key==='f'||e.key==='F'||e.key==='а'||e.key==='А'){fs();return}
+  if(e.key==='g'||e.key==='G'||e.key==='п'||e.key==='П'){setPres(!pres);return}
+  if(!pres)return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();showSlide(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();showSlide(cur-1)}
+  else if(e.key==='Home'){showSlide(0)}else if(e.key==='End'){showSlide(SCENES.length-1)}
+  else if(e.key==='Escape'){if(!document.fullscreenElement)setPres(false)}});
+addEventListener('click',e=>{if(!pres||e.target.closest('button'))return;showSlide(cur+(e.clientX>innerWidth/2?1:-1))});
+setPres(true);
+</script>
+</body>
+</html>
