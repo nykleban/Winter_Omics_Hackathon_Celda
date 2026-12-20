@@ -4,7 +4,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-import numpy as np, pandas as pd  # noqa: E402
+import numpy as np
+import pandas as pd  # noqa: E402
 from cellpaint.data import load_main, CONDITION_ORDER, LETTER_OF  # noqa: E402
 from cellpaint.pipeline import run_warmup  # noqa: E402
 from cellpaint.profiles import feature_effect_by_group, channel_by_group

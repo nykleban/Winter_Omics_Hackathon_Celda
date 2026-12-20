@@ -34,8 +34,14 @@
 Без цих файлів нічого не перерахується, але готові ноутбуки й таблиці `results/` можна переглядати й так, дані для цього не потрібні.
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt   # або requirements.lock.txt: там точні версії, з якими все перевірено
 
+python scripts/run_all.py                # усе одним запуском: таблиці, графіки й тести (близько 2 хвилин)
+```
+
+Або покроково:
+
+```bash
 python scripts/run_warmup.py            # warm-up -> results/warmup_*.csv, z_*.csv
 python scripts/run_warmup_effect.py     # ефект по ознаках і каналах -> results/warmup_*
 python scripts/run_feature_reliability.py
@@ -69,4 +75,5 @@ tests/               автотести пайплайна
 - z-score = (x - середнє DMSO) / sd DMSO (ddof=1), як у завданні. Варіанти з іншою нормалізацією: `results/main_sensitivity_*.csv`.
 - Фільтр дублікатів (|r| > 0,95) прибирає з пари ту ознаку, що сильніше корелює з рештою: лишається 106 ознак.
 - У файлах немає рядка K, а Cmpd 2 EC20 позначено літерою O. Беремо O = фізичний рядок K (запис у `PHYSICAL_ROW`, `src/cellpaint/data.py`); числа від цього не змінюються.
+- Відтворюваність: випадкові числа зафіксовано (`SEED` у `src/cellpaint/analysis.py`). На чистому середовищі (Python 3.10, Linux) `scripts/run_all.py` і три ноутбуки (Run All) виконуються без помилок і дають ті самі таблиці `results/` з точністю до округлення. Стиль коду перевіряє `ruff check src scripts tests` (налаштування в `ruff.toml`).
 - Піперин використано як літературний референс, а не підтверджений позитивний контроль.

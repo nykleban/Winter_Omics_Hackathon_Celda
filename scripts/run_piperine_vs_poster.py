@@ -7,7 +7,8 @@ Numbers are compared as a fraction of the EC90 displacement from DMSO, because P
 import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "src"))
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.image import imread

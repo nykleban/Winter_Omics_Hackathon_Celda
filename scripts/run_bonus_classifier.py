@@ -3,7 +3,8 @@ features that exist in both data sets, then applied to compound X. Compound-leve
 separate classes at all. Scale of z differs between data sets, so asinh(z) is used and X is also scored under a x0.5 / x2 scale shift."""
 import json
 from pathlib import Path
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import LeaveOneGroupOut, cross_val_predict
 from sklearn.pipeline import make_pipeline

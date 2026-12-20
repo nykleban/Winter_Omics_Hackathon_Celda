@@ -1,0 +1,8 @@
+# Lint: python -m pip install ruff && ruff check src scripts tests
+line-length = 140
+
+[lint]
+select = ["E", "F", "W"]
+# E402: scripts add src/ to sys.path before importing the package (on purpose);
+# E501: some generated notebook strings are long; E70x/E731/E741: compact style in short helpers.
+ignore = ["E402", "E501", "E701", "E702", "E731", "E741"]

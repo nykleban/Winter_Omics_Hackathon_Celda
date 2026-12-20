@@ -5,7 +5,7 @@ plus the MoA map from the same repository. Both are downloaded on first run to d
 Only signs and rough magnitudes of single features are compared (task rule); A549 vs MDA-MB-231 and different feature sets
 mean that profile shape is NOT compared.
 """
-import sys, urllib.request
+import urllib.request
 from pathlib import Path
 import pandas as pd
 
