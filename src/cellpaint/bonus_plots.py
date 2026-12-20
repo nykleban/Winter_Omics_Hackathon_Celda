@@ -35,7 +35,7 @@ def layout(d: pd.DataFrame, out: Path):
         for j, c in enumerate(cols):
             ax[0].text(j, i, f"{r}{c}\n{d.loc[f'{r}{c}', 'condition']}", ha="center", va="center", fontsize=7,
                        color="w" if M[i, j] in (2, 3) else "k")
-    im = ax[1].imshow(C, cmap="viridis")
+    ax[1].imshow(C, cmap="viridis")
     for i in range(5):
         for j in range(4):
             ax[1].text(j, i, f"{C[i, j]:.0f}", ha="center", va="center", fontsize=8, color="w")

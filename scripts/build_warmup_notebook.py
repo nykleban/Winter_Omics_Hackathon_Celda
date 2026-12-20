@@ -1,5 +1,4 @@
 import nbformat as nbf
-from pathlib import Path
 nb = nbf.v4.new_notebook()
 M = lambda s: nb.cells.append(nbf.v4.new_markdown_cell(s))
 C = lambda s: nb.cells.append(nbf.v4.new_code_cell(s))

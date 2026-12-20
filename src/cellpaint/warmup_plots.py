@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
-from .plots import COL, MARK, _cond_color
+from .plots import MARK, _cond_color
 from .pipeline import Warmup, REPRO_THRESHOLD
 
 
@@ -42,7 +42,7 @@ def funnel(w: Warmup, out: Path):
 
 
 def counts_plot(w: Warmup, out: Path):
-    t, X, meta, letter = w.counts, w.plate.X, w.plate.meta, dict(zip(w.table.index, w.table["letter"]))
+    t, meta, letter = w.counts, w.plate.meta, dict(zip(w.table.index, w.table["letter"]))
     from .data import COUNT_COL
     cnt = w.plate.X[COUNT_COL]
     fig, ax = plt.subplots(figsize=(9, 3.8))

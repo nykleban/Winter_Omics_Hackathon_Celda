@@ -1,5 +1,6 @@
 """Bonus block: profile of compound X per concentration, per-feature tests, density control, derived ratios."""
-import json, sys
+import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "src"))
