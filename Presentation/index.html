@@ -239,6 +239,9 @@ const sc5={build(svg){
   const nx=S('g',{},svg);nx.style.opacity=0;
   wrap(nx,60,606,'Обмеження: кожна умова лежить в одному рядку планшета, а контроль DMSO лише в рядку B, тому ефект сполуки й положення на планшеті розділити неможливо.',170,{size:14.5,fill:INK});
   wrap(nx,60,648,'Що зробили б далі: контроль DMSO у кількох рядках планшета, більше повторів в різних рядках, текстурні ознаки й додаткові дози.',170,{size:14.5,fill:GREY});
+  {const a=S('a',{href:'https://github.com/nykleban/Winter_Omics_Hackathon_Celda',target:'_blank',rel:'noopener'},nx);a.style.cursor='pointer';
+   T(a,60,694,'Link to GitHub',{size:16,weight:700,fill:INK});
+   const u=T(a,176,694,'https://github.com/nykleban/Winter_Omics_Hackathon_Celda',{size:16,fill:QC[2]});u.setAttribute('text-decoration','underline')}
   this.o={R,nx};
 },
 async play(id){
@@ -304,7 +307,7 @@ addEventListener('keydown',e=>{
   else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();showSlide(cur-1)}
   else if(e.key==='Home'){showSlide(0)}else if(e.key==='End'){showSlide(SCENES.length-1)}
   else if(e.key==='Escape'){if(!document.fullscreenElement)setPres(false)}});
-addEventListener('click',e=>{if(!pres||e.target.closest('button'))return;showSlide(cur+(e.clientX>innerWidth/2?1:-1))});
+addEventListener('click',e=>{if(!pres||e.target.closest('button')||e.target.closest('a'))return;showSlide(cur+(e.clientX>innerWidth/2?1:-1))});
 setPres(true);
 </script>
 </body>

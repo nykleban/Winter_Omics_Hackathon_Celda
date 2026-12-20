@@ -27,6 +27,12 @@
 ## Запуск через Python (за бажанням)
 Потрібно лише якщо хочете самі перерахувати результати. Перевірено на Python 3.12.10 (Windows), потрібен Python 3.11 або новіший.
 
+**Вхідні дані не входять до репозиторію.** Для запуску скриптів, ноутбуків і тестів покладіть файли від організаторів у теку `data/raw/`:
+- `data/raw/main-task/CP_4T1summary_by_well_raw_data_main_task.csv` і `CP_4T1_main_task_plate_map.xlsx`;
+- `data/raw/bonus-task/CP_MDA_MB_231_summary_by_well_bonus_task.csv` і `CP-MDA-MB_231_plate_map.xlsx`.
+
+Переглядати готові ноутбуки й таблиці `results/` дані не потрібні.
+
 ```bash
 pip install -r requirements.txt
 
@@ -49,7 +55,7 @@ python scripts/run_piperine_vs_poster.py  # порівняння піперин�
 
 ## Структура
 ```
-data/raw/            вхідні CSV і карти планшетів (не змінюються)
+data/raw/            вхідні CSV і карти планшетів (локально, не в репозиторії)
 src/cellpaint/       код: завантаження, відбір ознак, пайплайн, статистика, графіки, бонус
 scripts/             запуск етапів (run_*.py) і збірка ноутбуків (build_*.py)
 notebooks/           01_warmup, 02_main, 03_bonus

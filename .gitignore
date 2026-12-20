@@ -181,8 +181,8 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 # --- Winter Omics Hackathon: data and outputs ---
-/data/*
-!/data/raw/
+# input data from the organisers are NOT published: the whole data/ folder stays local
+/data/
 results/*
 !results/*.csv
 !results/*.json
